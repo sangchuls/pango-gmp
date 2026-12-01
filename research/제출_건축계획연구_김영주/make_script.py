@@ -22,6 +22,9 @@ S=[
 (16,'제언 및 향후 연구','0:30','향후 연구에서는 앱을 통합하고 제어할 수 있도록 온톨로지로 지식을 구조화하고, LLM 기반 AI 에이전트가 앱을 호출해 산식을 기반으로 한 종합 결론과 검토 의견서를 도출하도록 합니다. 계산은 전문 계산 도구가, 관계는 경량 온톨로지가 맡습니다. 연구는 앱 개발 과정과 원리의 분석인 이번 과제, 앱 통합, 온톨로지와 AI 에이전트의 순서로 이어지며, 이 분석틀은 다른 특수 시설로도 확장할 수 있습니다.'),
 (17,'결론','0:25','결론입니다. 연구 질문 1, 전문 분야 검토 요소를 앱으로 구현해 지식 명시화는 충족했고 검증과 공유는 사례별로 부분 충족이었습니다. 연구 질문 2, 직관과 유추 의존도를 낮추고 근거 기반의 정량적 검토와 신속한 대응, 업데이트 파이프라인을 구축했습니다. 연구 질문 3, 앱을 총괄하는 상위 단계의 지능형 앱으로 나아가려 합니다. 이를 통해 초기 기획설계 오류로 인한 설계 변경 리스크를 줄이고 정확도를 높이고자 합니다. 한계는 데이터센터에 한정된 사례이고, 공식 확인 전의 시범 버전이라는 점입니다.'),
 (18,'접속 주소','0:05','세 앱은 화면의 링크로 접속할 수 있습니다. 감사합니다.')]
+SEC={1:'도입',2:'1. 연구의 배경',3:'1. 연구의 배경',4:'2. 이론적 배경',5:'2. 이론적 배경',6:'2. 이론적 배경 · 선행연구 검토',7:'1. 연구의 목적',8:'3. 연구방법',9:'3. 연구방법 · 연구의 범위',10:'4. 사례 분석',11:'4. 사례 분석',12:'4. 사례 분석',13:'4. 사례 분석',14:'4. 사례 분석',15:'4. 사례 분석 · 지식 유형',16:'5. 결론',17:'5. 결론',18:'5. 결론'}
+PRE={2:'먼저 연구의 배경입니다. ',4:'다음은 이론적 배경으로, 데이터센터의 공간 구성입니다. ',6:'이어서 선행연구 검토입니다. ',7:'이를 바탕으로 연구의 목적입니다. ',8:'연구방법입니다. ',9:'연구의 범위입니다. ',10:'지금부터 사례 분석입니다. ',16:'마지막으로 결론 부분입니다. '}
+S=[(a,b,c,PRE.get(a,'')+e) for a,b,c,e in S]
 d=docx.Document(); s=d.sections[0]; s.left_margin=s.right_margin=Cm(2); s.top_margin=s.bottom_margin=Cm(1.8)
 def fonts(rpr):
     rf=rpr.find(qn('w:rFonts'))
@@ -29,13 +32,13 @@ def fonts(rpr):
     for k in ('ascii','hAnsi','eastAsia','cs'): rf.set(qn('w:'+k),'맑은 고딕')
 n=d.styles['Normal']; n.font.size=Pt(10.5); fonts(n.element.get_or_add_rPr()); n.paragraph_format.line_spacing=1.4
 p=d.add_paragraph(); r=p.add_run('발표 시나리오 (7분)'); r.bold=True; r.font.size=Pt(16)
-d.add_paragraph('건축 초기 계획설계의 지식 확장을 위한 Micro-App 분석 · 18장 · 합계 7:00 · 말하는 속도는 1분에 약 300자 기준')
-t=d.add_table(rows=1,cols=3); t.style='Table Grid'
-for i,h in enumerate(['장','제목','시간']): t.rows[0].cells[i].text=h
+d.add_paragraph('건축 초기 계획설계의 지식 확장을 위한 Micro-App 분석 · 18장 · 합계 7:00 · 슬라이드 번호 순서 유지 · 말하는 속도는 1분에 약 300자 기준')
+t=d.add_table(rows=1,cols=4); t.style='Table Grid'
+for i,h in enumerate(['장','제목','시간','논문 구성']): t.rows[0].cells[i].text=h
 for no,ti,tm,_ in S:
-    r=t.add_row().cells; r[0].text=str(no); r[1].text=ti; r[2].text=tm
+    r=t.add_row().cells; r[0].text=str(no); r[1].text=ti; r[2].text=tm; r[3].text=SEC[no]
 for no,ti,tm,tx in S:
     p=d.add_paragraph(); p.paragraph_format.space_before=Pt(8); p.paragraph_format.keep_with_next=True
-    r=p.add_run(f'[{no}] {ti}  ({tm})'); r.bold=True
+    r=p.add_run(f'[{no}] {ti}  ({tm})  · {SEC[no]}'); r.bold=True
     d.add_paragraph(tx)
 d.save('발표시나리오_7분.docx'); print(sum(len(x[3]) for x in S))
