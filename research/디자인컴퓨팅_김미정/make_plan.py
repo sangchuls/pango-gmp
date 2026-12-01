@@ -1,0 +1,124 @@
+import docx
+from docx.shared import Pt, Cm, RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+FIG='/home/user/pango-gmp/research/figures/'
+d=docx.Document()
+s=d.sections[0]; s.page_width=Cm(21); s.page_height=Cm(29.7); s.left_margin=s.right_margin=Cm(2.2); s.top_margin=Cm(2.2); s.bottom_margin=Cm(2.0)
+def fonts(rpr,a,e):
+    rf=rpr.find(qn('w:rFonts'))
+    if rf is None: rf=OxmlElement('w:rFonts'); rpr.insert(0,rf)
+    for k,v in (('ascii',a),('hAnsi',a),('eastAsia',e),('cs',a)): rf.set(qn('w:'+k),v)
+n=d.styles['Normal']; n.font.size=Pt(10); fonts(n.element.get_or_add_rPr(),'Times New Roman','바탕'); n.paragraph_format.line_spacing=1.35; n.paragraph_format.space_after=Pt(2)
+for nm,sz in (('Heading 1',12.5),('Heading 2',11)):
+    st=d.styles[nm]; st.font.size=Pt(sz); st.font.bold=True; st.font.color.rgb=RGBColor(0,0,0); fonts(st.element.get_or_add_rPr(),'맑은 고딕','맑은 고딕')
+    st.paragraph_format.space_before=Pt(9); st.paragraph_format.space_after=Pt(3); st.paragraph_format.keep_with_next=True; st.paragraph_format.line_spacing=1.2
+fp=s.footer.paragraphs[0]; fp.alignment=WD_ALIGN_PARAGRAPH.CENTER
+def fld(p,code):
+    for kind in ('begin','instr','separate','t','end'):
+        r=p.add_run(); r.font.size=Pt(9)
+        if kind=='instr': it=OxmlElement('w:instrText'); it.set(qn('xml:space'),'preserve'); it.text=code; r._r.append(it)
+        elif kind=='t': r.text='1'
+        else: fc=OxmlElement('w:fldChar'); fc.set(qn('w:fldCharType'),kind); r._r.append(fc)
+fp.add_run('- ').font.size=Pt(9); fld(fp,' PAGE '); fp.add_run(' -').font.size=Pt(9)
+def P(t,size=None,bold=False,align=None,sa=2,sb=0,first=0.5,color=None):
+    p=d.add_paragraph(); p.paragraph_format.space_after=Pt(sa); p.paragraph_format.space_before=Pt(sb)
+    if align is not None: p.alignment=align
+    else: p.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
+    if first: p.paragraph_format.first_line_indent=Cm(first)
+    r=p.add_run(t); r.font.bold=bold
+    if size: r.font.size=Pt(size)
+    if color: r.font.color.rgb=RGBColor.from_string(color)
+    return p
+H=lambda t: d.add_heading(t,level=1)
+def cap(t,above=True):
+    p=P(t,9,False,WD_ALIGN_PARAGRAPH.CENTER,sa=2 if above else 4,sb=4 if above else 1,first=0); p.paragraph_format.keep_with_next=above
+def SRC(t): P(t,8,align=WD_ALIGN_PARAGRAPH.CENTER,sa=4,first=0)
+def TABLE(rows,widths):
+    t=d.add_table(rows=len(rows),cols=len(rows[0])); t.alignment=WD_TABLE_ALIGNMENT.CENTER
+    bd=OxmlElement('w:tblBorders')
+    for side,val,sz in (('top','single','12'),('left','nil','0'),('bottom','single','12'),('right','nil','0'),('insideH','single','4'),('insideV','single','4')):
+        e=OxmlElement('w:'+side); e.set(qn('w:val'),val); e.set(qn('w:sz'),sz); e.set(qn('w:space'),'0'); e.set(qn('w:color'),'000000'); bd.append(e)
+    t._tbl.tblPr.append(bd)
+    for ri,row in enumerate(rows):
+        for ci,v in enumerate(row):
+            c=t.rows[ri].cells[ci]; c.width=Cm(widths[ci]); tcPr=c._tc.get_or_add_tcPr()
+            va=OxmlElement('w:vAlign'); va.set(qn('w:val'),'center'); tcPr.append(va)
+            if ri==0:
+                sh=OxmlElement('w:shd'); sh.set(qn('w:val'),'clear'); sh.set(qn('w:fill'),'D9D9D9'); tcPr.append(sh)
+            p=c.paragraphs[0]; p.paragraph_format.line_spacing=1.1; p.paragraph_format.space_after=Pt(1)
+            if ri==0: p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+            r=p.add_run(v); r.font.size=Pt(8.5); r.font.bold=(ri==0)
+            trPr=t.rows[ri]._tr.get_or_add_trPr(); trPr.append(OxmlElement('w:cantSplit'))
+
+# ===== 제목부
+P('디자인 컴퓨팅 연구계획서',9.5,False,WD_ALIGN_PARAGRAPH.CENTER,sa=2,first=0,color='666666')
+P('온톨로지 기반 AI 에이전트를 활용한 데이터센터 초기 설계 검토 프레임워크 연구',15,True,WD_ALIGN_PARAGRAPH.CENTER,sa=2,first=0)
+P('— 실무자가 개발한 검토 Micro-App의 통합과 종합 검토의견서 도출을 중심으로 —',10.5,False,WD_ALIGN_PARAGRAPH.CENTER,sa=2,first=0)
+P('한양대학교 공학대학원 건축학전공  임상철 (2026160492)  |  담당교수 김미정',9.5,False,WD_ALIGN_PARAGRAPH.CENTER,sa=6,first=0)
+
+H('1. 연구 동기 (관심을 갖게 된 이유)')
+P('필자는 건축설계 실무에서 데이터센터 프로젝트를 수행하며, 기획·계획설계 단계에서 전기·설비 분야의 검토가 늦어 건축 규모를 가정으로 결정해야 하는 경우를 반복해서 겪었다. 이 단계는 협력업체와의 계약 전인 경우가 많아 유사 사례를 유추하거나 비공식적인 도움을 받아 규모를 잡았고, 이후 정식 검토 결과가 달라지면 전기실, 발전기실, 데이터홀의 규모와 층고가 바뀌어 설계가 변경되었다. 이를 줄이기 위해 협력업체와 협의하며 메모해 온 검토 방법을 바이브 코딩으로 앱으로 만들어 실무에 시범 적용하였다(전력 이중화, 데이터홀 단면, 발전기실 급·배기 검토 앱 3종). 앱을 사용하면서 계산 자체는 빨라졌지만, 수전용량이나 냉각 방식이 바뀔 때 앱들 사이의 영향 관계를 해석하고 어떤 순서로 검토할지는 여전히 설계자의 경험에 남아 있다는 점이 새로운 문제로 드러났다. 이 한계를 디자인 컴퓨팅의 관점에서 풀어 보고자 본 연구를 계획하였다.')
+
+H('2. 연구 문제 (해결하고자 하는 문제)')
+P('설계 지식은 유형에 따라 선언적(입력값·기준), 절차적(산식·계산 순서), 상황적(조건과 연결 관계), 전략적(검토 순서와 판단) 지식으로 구분된다(de Jong & Ferguson-Hessler, 1996; 이병수, 2016). 필자가 개발한 앱은 선언적·절차적 지식을 명시화하였지만, 상황적·전략적 지식은 앱 사이에서 연결되지 않아 설계자가 직접 해석해야 한다. 본 연구는 이 문제를 다음 세 가지 연구 질문으로 다룬다.')
+for q in ('RQ1. 개별 검토 앱의 지식을 온톨로지로 통합하면 설비·공간 사이의 상황적 지식(영향 관계)을 어떻게 표현할 수 있는가?','RQ2. LLM 기반 AI 에이전트가 앱과 온톨로지를 호출하여 근거와 산식이 담긴 종합 검토의견을 도출할 수 있는가?','RQ3. 이 방식은 수작업 검토나 앱만 쓰는 방식에 비해 검토 항목 식별, 영향 경로 추적, 근거 설명에서 어떤 차이를 보이는가?'):
+    P(q,first=0).paragraph_format.left_indent=Cm(0.5)
+
+H('3. 연구의 필요성 (왜 해결이 필요한가)')
+P('초기 계획설계 단계의 결정은 건물의 성능과 생애주기 비용에 미치는 영향이 가장 크다(Bragança et al., 2014). 특히 데이터센터처럼 설비·전기 공간의 비중이 큰 특수 시설은 메인 층의 서버 공간과 기계·전기실 면적이 일반적으로 1:1로 요구되어(김재성·이원재, 2018), 초기 가정이 달라지면 건축 규모와 계획이 함께 바뀐다. 전 세계 데이터센터 전력 수요가 2030년까지 두 배 이상 늘어날 전망이어서(International Energy Agency, 2025) 이러한 초기 검토의 정확성과 신속성에 대한 요구도 커지고 있다. 현재는 설계자의 경험, 유사 사례, 협력업체의 비공식 협조에 기대고 있어 검토 결과의 일관성과 근거를 확인하기 어렵다.')
+
+H('4. 연구 동향 (선행연구 파악)')
+P('선행연구는 크게 네 방향으로 이루어져 왔다. 첫째, 설계 지식을 BIM 등의 도구로 구조화하는 연구로, 이병수 외(2016)는 매스 규모산정 지식을 지식기반 BIM 시스템으로 재현하였고 이용주(2020)는 전문가 시스템을 친환경 설계지원에 적용하였다. 둘째, AI를 활용한 설계 대안 생성(김혜정 외, 2019)이 있다. 셋째, 대규모 언어 모델을 활용한 연구로, Chen et al.(2024)은 LLM, 딥러닝, 온톨로지를 결합해 BIM 규정 적합성을 검토하였고 Dong et al.(2025)은 LLM 다중 에이전트로 BIM 설계 조정을 지원하였다. 넷째, 데이터센터 분야에서는 국내 사례의 실 프로그램과 공간구성(김재성·이원재, 2018; 이명진, 2021)과 냉각 전략(Cai & Gou, 2026)이 정리되었다. 다만 설비 용량의 산정을 공간 영향의 검토로 잇고, 실무자가 개발한 계산 도구를 온톨로지와 에이전트로 통합하는 연구는 확인되지 않았다.')
+cap('표 1. 선행연구 비교')
+TABLE([['저자(연도)','주요 내용','본 연구의 차용점','본 연구와의 차이'],
+ ['이병수 외(2016)','매스 규모산정 지식의 BIM 구조화','설계 지식을 도구로 구조화','건축 내부 지식 중심, 설비 연계는 다루지 않음'],
+ ['김혜정 외(2019)','AI 기반 디자인 대안 생성','대안 생성의 자동화','형태 대안 중심, 설비·공간 영향 검토는 대상 아님'],
+ ['이용주(2020)','전문가 시스템 기반 친환경 설계지원','전문 분야 지식의 시스템화','친환경 분야 중심'],
+ ['Chen et al.(2024)','LLM·딥러닝·온톨로지 결합 규정 검토','온톨로지와 LLM의 결합 구조','규정 문서 해석 중심, 계산 도구 연동은 다루지 않음'],
+ ['Dong et al.(2025)','LLM 다중 에이전트의 BIM 설계 조정','에이전트의 도구 호출 구조','BIM 조작 중심, 설비 용량 산정은 대상 아님'],
+ ['김재성·이원재(2018), 이명진(2021)','데이터센터의 실 프로그램·공간구성','스페이스 프로그램의 구성 요소','용량 산정과 조건 변경 검토 방법은 제시하지 않음'],
+ ['Cai & Gou(2026)','데이터센터 냉각 전략 종합','냉각과 건축 요소(층고, 랙 배치)의 관계','냉각 효율 중심, 전력·공간 계획과의 연결은 다루지 않음']],[3.2,4.4,4.0,5.0])
+SRC('자료: 저자 작성')
+
+H('5. 연구 방법 (어떻게 해결할 것인가)')
+P('연구는 설계과학연구(Peffers et al., 2007)의 절차를 따라 산출물을 설계·개발하고 평가하며, 다음 네 단계로 진행한다(그림 1).')
+for t in ('① 앱 통합과 지식 원본 정리: 개발된 앱 3종의 입력값, 산식, 기준값, 출처를 Markdown 지식 문서로 정리해 지식 원본을 단일화하고, 앱의 계산 함수를 호출 가능한 형태(API)로 정리한다. 이 과정에서 앱 사이의 중복 산식을 제거하고 기준값의 근거 수준(확인·가정)을 기록한다.',
+ '② 경량 온톨로지 구축: 설계 가정, 전문 시스템, 계산 결과, 공간, 제약, 근거, 설계 결정을 핵심 개념으로 정의한다. 지식 문서에서 LLM이 클래스·속성·관계의 후보를 생성하고 연구자와 전문가가 수정·승인하며(OWL/RDF), 역량 질문에 대한 SPARQL 응답과 SHACL 검사로 검증한다.',
+ '③ AI 에이전트 구성: 입력 조건의 누락을 확인하고 앱을 도구로 호출하며, 수치 계산은 앱이, 관계 조회는 온톨로지가 맡고 LLM은 결과를 확인된 사실, 가정에 의존한 추정, 미확정 사항으로 구분해 설명한다. 최종 산출물은 입력 가정, 산정 결과와 근거, 영향받는 공간, 추가 확인 사항을 담은 검토의견서이다.',
+ '④ 비교 평가: 실제 데이터센터 시나리오(수전용량 증설, 냉각 방식 변경)에서 세 조건을 비교한다. A는 수작업과 자료 검색, B는 LLM과 앱 연동(온톨로지 없음), C는 LLM·앱·온톨로지 결합이며, 계산 엔진과 참고 자료 접근 조건은 같게 하여 온톨로지의 추가 효과를 분리한다. 참가자는 건축 실무자로 하되 집단당 15명 이상 또는 반복측정 설계로 계획하고, 검토 항목 식별률, 영향 경로 정확도, 근거 제시의 적합성, 소요 시간을 측정한다. 조건 간 차이는 반복측정 분산분석(자료 분포에 따라 혼합효과모형 또는 비모수 검정)으로 검증하고 효과크기와 신뢰구간을 함께 보고한다. 연구 가설은 B와 C가 A보다 항목 식별률과 효율이 높고(H1), C가 B보다 영향 관계 추적성과 근거 설명가능성이 높으며(H2), C가 A보다 주요 공간 제약의 탐지 정확도가 높다(H3)는 것이다.'):
+    p=P(t,first=0); p.paragraph_format.left_indent=Cm(0.4)
+p=P('',first=0,align=WD_ALIGN_PARAGRAPH.CENTER,sa=0,sb=2); p.paragraph_format.keep_with_next=True; p.paragraph_format.line_spacing=1.0
+p.add_run().add_picture(FIG+'fig_5_1_agent.png',width=Cm(15.0))
+cap('그림 1. 온톨로지 기반 AI 에이전트 프레임워크의 개념',False)
+SRC('자료: 저자 작성')
+P('온톨로지의 관계는 설계 지식의 표현이지 물리적 인과관계의 실증이 아니므로, 에이전트가 관계망만으로 수치적 결론을 만들지 않도록 하고 근거 없이 단정한 답변은 오답으로 분류한다. 예비 단계로 필자는 계산 엔진 3종을 에이전트의 도구로 연결하고 수전용량 검토 사례의 관계를 온톨로지 파일로 정리한 임시 시제품을 만들어 도구 호출이 동작하는 수준까지 확인하였으며, 검토의견서의 품질은 아직 검증하지 않았다.')
+
+H('6. 기대 결과')
+P('연구의 산출물은 ① 앱 3종의 통합 지식 문서(지식 사전), ② 설비·공간 관계를 담은 경량 온톨로지 스키마, ③ 앱을 호출하는 AI 에이전트 프로토타입, ④ 근거와 산식, 가정, 미확정 사항이 구분된 추적형 검토의견서 양식이다. 비교 평가에서는 앞의 가설대로 온톨로지를 결합한 조건에서 영향 경로의 추적과 근거 설명이 향상될 것으로 기대하며, 유의한 차이가 나타나지 않더라도 한계와 개선 방향의 근거로 분석한다.')
+
+H('7. 연구의 기여')
+P('학문적으로는 첫째, 실무자가 생성형 AI로 개발한 도구의 지식을 선언적·절차적 단계에서 상황적·전략적 단계까지 확장하는 통합 모델을 제시하고, 둘째, 계산은 결정론적 도구가, 관계는 온톨로지가, 설명은 LLM이 맡는 하이브리드 구조의 검증 방법을 제안한다. 실무적으로는 초기 설계에서 협력업체 검토 전에도 근거 있는 종합 검토가 가능해져 설계 변경과 재작업의 위험을 줄이고, 개인의 경험에 머물던 검토 지식을 조직이 함께 쓰는 자산으로 남길 수 있다. 다만 본 연구는 데이터센터 한 분야와 필자가 개발한 앱을 대상으로 하므로 일반화에는 한계가 있으며, 다른 특수 시설로의 확장은 후속 연구로 남긴다.')
+
+H('참고문헌')
+REFS=['김재성, 이원재. (2018). 2000년대 이후 국내 데이터센터의 실(room) 프로그램과 공간구성에 관한 연구. *한국문화공간건축학회논문집, 61*, 149–157.',
+'김혜정, 김미경, 전한종. (2019). 인공지능 기술을 활용한 BIM 설계의 디자인 대안 생성 프로세스에 관한 기초적 연구. *대한건축학회 학술발표대회 논문집, 39*(2), 136–139.',
+'이명진. (2021). 데이터센터의 공간구성. *대한설비공학회 동계학술발표대회 논문집*, 160–163.',
+'이병수. (2016). *건축기획단계 매스 규모산정을 위한 지식기반 BIM 시스템 구현* [석사학위논문, 한양대학교 대학원].',
+'이병수, 지승열, 전한종. (2016). 건축기획 매스 규모산정의 설계지식 재현을 위한 지식기반 BIM 시스템 구현. *한국CDE학회 논문집, 21*(3), 252–266. https://doi.org/10.7315/CDE.2016.252',
+'이용주. (2020). *인공지능 기술의 전문가 시스템을 활용한 BIM 기반 친환경 건축 설계지원에 관한 연구* [박사학위논문, 한양대학교].',
+'Bragança, L., Vieira, S. M., & Andrade, J. B. (2014). Early stage design decisions: The way to achieve sustainable buildings at lower costs. *The Scientific World Journal, 2014*, Article 365364. https://doi.org/10.1155/2014/365364',
+'Cai, S., & Gou, Z. (2026). Towards energy-efficient data centers: A comprehensive review of passive and active cooling strategies. *Energy and Built Environment, 7*, 206–226. https://doi.org/10.1016/j.enbenv.2024.08.009',
+'Chen, N., Lin, X., Jiang, H., & An, Y. (2024). Automated building information modeling compliance check through a large language model combined with deep learning and ontology. *Buildings, 14*(7), Article 1983. https://doi.org/10.3390/buildings14071983',
+'de Jong, T., & Ferguson-Hessler, M. G. M. (1996). Types and qualities of knowledge. *Educational Psychologist, 31*(2), 105–113.',
+'Dong, Y., Zhan, Z., Hu, Y., Doe, D. M., & Han, Z. (2025). AI BIM coordinator for non-expert interaction in building design using LLM-driven multi-agent systems. *Automation in Construction, 180*, Article 106563. https://doi.org/10.1016/j.autcon.2025.106563',
+'International Energy Agency. (2025). *Energy and AI*. https://www.iea.org/reports/energy-and-ai',
+'Peffers, K., Tuunanen, T., Rothenberger, M. A., & Chatterjee, S. (2007). A design science research methodology for information systems research. *Journal of Management Information Systems, 24*(3), 45–77. https://doi.org/10.2753/MIS0742-1222240302']
+for ref in REFS:
+    p=d.add_paragraph(); pf=p.paragraph_format; pf.left_indent=Cm(0.9); pf.first_line_indent=Cm(-0.9); pf.line_spacing=1.1; pf.space_after=Pt(1)
+    for k,part in enumerate(ref.split('*')):
+        if part: r=p.add_run(part); r.font.size=Pt(8.5); r.font.italic=(k%2==1)
+P('※ 사례 앱은 Claude Code로 개발하였으며, 본 계획서의 초안 작성과 정리에 생성형 AI를 활용하였다.',8.5,first=0,sb=6,color='404040')
+d.save('디자인컴퓨팅_연구계획서_초안.docx'); print('ok')
