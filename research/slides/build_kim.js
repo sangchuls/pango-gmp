@@ -17,7 +17,7 @@ pres.defineSlideMaster({ title: 'CONTENT', background: { color: 'FFFFFF' }, obje
   { text: { text: '한양대학교 공학대학원 | 디자인 컴퓨팅', options: { x: 0.6, y: 7.05, w: 6, h: 0.3, fontSize: 10, color: '8C8C8C', margin: 0 } } }],
   slideNumber: { x: 12.2, y: 7.05, w: 0.5, h: 0.3, fontSize: 10, color: '8C8C8C', align: 'right' } });
 const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0 }, o));
-const SUB = {"연구 동기": "관련 이슈에 관심을 가진 동기", "출발점: 개발한 검토 앱 3종": "연구 동기 · 선행 개발", "연구 문제": "What's the research problem to be addressed?", "연구의 필요성": "Why does it need addressing (significance)?", "연구 동향": "How are the current existing research?", "연구 방법": "How was the problem be addressed?", "프레임워크 개념": "How was the problem be addressed?", "비교 평가 설계와 가설": "How was the problem be addressed?", "기대 결과": "What are the expected outcomes of the research?", "연구의 기여": "What are the contributions to the area?"};
+const SUB = {"연구 동기": "관련 이슈에 관심을 가진 동기", "출발점: 개발한 검토 앱 3종": "연구 동기 · 선행 개발", "연구 문제": "What's the research problem to be addressed?", "연구의 필요성": "Why does it need addressing (significance)?", "연구 동향": "How are the current existing research?", "연구 방법": "How was the problem be addressed?", "프레임워크 개념": "How was the problem be addressed?", "비교 평가 설계와 가설": "How was the problem be addressed?", "예비 시제품: DC 통합검토 온톨로지": "예비 단계 · 평가 범위 제외", "기대 결과": "What are the expected outcomes of the research?", "연구의 기여": "What are the contributions to the area?"};
 const tw = (t, fs) => [...t].reduce((a, ch) => a + (/[\u3131-\uD79D]/.test(ch) ? 1.0 : (ch === ' ' ? 0.33 : 0.55)), 0) * fs / 72 * 1.02;
 const bubble = (s, x, y, w = 0.7, h = 0.5) => {
   s.addShape(pres.ShapeType.roundRect, { x, y, w, h, fill: { color: '8E8A84' }, rectRadius: 0.08 });
@@ -132,6 +132,15 @@ const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x,
     T(s, [{ text: c[0] + '  ', options: { bold: true, color: C.accent1 } }, { text: c[1] }], { x: x + 0.15, y: 5.5, w: w - 0.3, h: 0.6, fontSize: 15, color: C.text1, valign: 'middle', align: 'center' }); });
   src(s, '<그림 1> 온톨로지 기반 AI 에이전트 프레임워크의 개념 (자료: 저자 작성)  ·  근거 없이 단정한 답변은 오답으로 분류', 6.35); }
 
+
+// 8-1 예비 시제품
+{ const s = content('예비 시제품: DC 통합검토 온톨로지', '예비 단계로 임시 시제품을 만들어 도구 호출이 동작하는 수준까지 확인했습니다. 질문을 받은 AI 검토 담당자가 계산은 계산 앱에서, 확정된 기준은 온톨로지에서, 참고 문장은 서재에서 가져옵니다. 지식은 후보, 자동 검사, 사람의 승인을 거쳐야 온톨로지에 반영됩니다. 다만 이 시제품은 JSON 기반이고 평가 범위에 넣지 않았으며, 검토의견서의 품질도 아직 검증하지 않았습니다.');
+  img(s, 'fig_proto_overview.png', 0.6, 1.5, 5.95, 3.72);
+  img(s, 'fig_proto_intake.png', 6.75, 1.5, 5.95, 3.72);
+  T(s, '구조: 계산은 앱, 확정 지식은 온톨로지, 참고 원문은 서재', { x: 0.6, y: 5.3, w: 5.95, h: 0.35, fontSize: 13, color: C.accent4, align: 'center' });
+  T(s, '승인 관문: 후보 → 자동 검사 → 사람의 승인 → 반영', { x: 6.75, y: 5.3, w: 5.95, h: 0.35, fontSize: 13, color: C.accent4, align: 'center' });
+  card(s, 0.6, 5.8, 12.1, 0.8, '임시 시제품(JSON 기반) · 도구 호출 동작까지 확인 · 평가 범위 제외 · OWL/RDF·SHACL 구현은 본 연구에서 수행', '', { fill: 'F7F7F7', hs: 14, hh: 0.5, hc: C.accent1 });
+  src(s, '자료: 저자 작성 시제품 운영 안내서(2026.12) 화면', 6.68); }
 // 8 비교 평가
 { const s = content('비교 평가 설계와 가설', '평가는 실제 데이터센터 시나리오인 수전용량 증설과 냉각 방식 변경에서 세 조건을 비교합니다. 계산 엔진과 참고 자료 접근은 같게 해서 온톨로지의 효과만 분리합니다. 건축 실무자를 대상으로 하고, 네 가지 지표를 측정해 반복측정 분산분석으로 검증합니다. 가설은 세 가지입니다.');
   const c3 = [['A', '수작업 + 자료 검색'], ['B', 'LLM + 앱 연동\n(온톨로지 없음)'], ['C', 'LLM + 앱 + 온톨로지']];
