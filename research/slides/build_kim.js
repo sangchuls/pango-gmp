@@ -1,0 +1,165 @@
+// 발표 자료 v2 (장수 제한 없음). 실행: node build_deck2.js
+const pptxgen = require('pptxgenjs');
+const SK = '/root/.claude/skills/synced/b09188c3-4889-4bd8-b551-d0a19e63b56f_facbcb1f-1d3a-4bc4-bdfb-98f8c08ef25b/pptx';
+const { applyTheme } = require(SK + '/scripts/apply_theme.js');
+const FIG = '/home/user/pango-gmp/research/figures/';
+const THEME = { name: 'DC Study', headFontFace: 'Malgun Gothic', bodyFontFace: 'Malgun Gothic',
+  colors: { dk1: '222222', lt1: 'FFFFFF', dk2: '5E5A55', lt2: 'EFEFEF', accent1: '8E8A84', accent2: 'DAD6D0', accent3: '3A3836', accent4: '8C8C8C', accent5: '5E5A55', accent6: 'C8C5C0', hlink: '3A3836', folHlink: '8C8C8C' } };
+const pres = new pptxgen(); pres.layout = 'LAYOUT_WIDE';
+pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
+pres.title = '온톨로지 기반 AI 에이전트를 활용한 데이터센터 초기 설계 검토 프레임워크 연구'; pres.author = '임상철';
+const C = pres.SchemeColor;
+pres.defineSlideMaster({ title: 'COVER', background: { color: 'FFFFFF' }, objects: [] });
+pres.defineSlideMaster({ title: 'CONTENT', background: { color: 'FFFFFF' }, objects: [
+  { placeholder: { options: { name: 'title', type: 'title', x: 1.5, y: 0.4, w: 11.2, h: 0.75, fontSize: 30, bold: true, color: '222222', valign: 'middle', align: 'left', margin: 0 }, text: '' } },
+  { line: { x: 0.6, y: 1.3, w: 12.1, h: 0, line: { color: 'D4D4D4', width: 1 } } },
+  { text: { text: '• • •', options: { x: 12.0, y: 0.3, w: 0.7, h: 0.3, fontSize: 12, color: 'C8C8C8', align: 'right', margin: 0 } } },
+  { text: { text: '한양대학교 공학대학원 | 디자인 컴퓨팅', options: { x: 0.6, y: 7.05, w: 6, h: 0.3, fontSize: 10, color: '8C8C8C', margin: 0 } } }],
+  slideNumber: { x: 12.2, y: 7.05, w: 0.5, h: 0.3, fontSize: 10, color: '8C8C8C', align: 'right' } });
+const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0 }, o));
+const SUB = {};
+const tw = (t, fs) => [...t].reduce((a, ch) => a + (/[\u3131-\uD79D]/.test(ch) ? 1.0 : (ch === ' ' ? 0.33 : 0.55)), 0) * fs / 72 * 1.02;
+const bubble = (s, x, y, w = 0.7, h = 0.5) => {
+  s.addShape(pres.ShapeType.roundRect, { x, y, w, h, fill: { color: '8E8A84' }, rectRadius: 0.08 });
+  s.addShape(pres.ShapeType.rtTriangle, { x: x + 0.12, y: y + h - 0.02, w: 0.16, h: 0.14, fill: { color: '8E8A84' }, flipV: true });
+  T(s, '•••', { x, y, w, h, fontSize: 13, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle' }); };
+const content = (title, notes) => { const s = pres.addSlide({ masterName: 'CONTENT' }); s.addText(title, { placeholder: 'title' });
+  bubble(s, 0.6, 0.53);
+  const sub = SUB[title]; if (sub) T(s, sub, { x: 1.5 + Math.min(tw(title, 30), 9.5) + 0.2, y: 0.62, w: 3, h: 0.4, fontSize: 12, color: '8C8C8C', valign: 'bottom' });
+  if (notes) s.addNotes(notes); return s; };
+const card = (s, x, y, w, h, head, body, o = {}) => {
+  s.addShape(pres.ShapeType.roundRect, { x, y, w, h, fill: { color: o.fill || C.background2 }, rectRadius: 0.1 });
+  T(s, head, { x: x + 0.2, y: y + 0.12, w: w - 0.4, h: o.hh || 0.5, fontSize: o.hs || 18, bold: true, color: o.hc || C.text1, valign: 'middle', align: o.al || 'center' });
+  if (body) T(s, body, { x: x + 0.2, y: y + (o.hh || 0.5) + 0.15, w: w - 0.4, h: h - (o.hh || 0.5) - 0.25, fontSize: o.bs || 15, color: o.bc || '555555', valign: 'top', align: o.al || 'center' });
+};
+const img = (s, f, x, y, w, h) => s.addImage({ path: FIG + f, x, y, w, h, sizing: { type: 'contain', w, h } });
+const src = (s, t, y = 6.7) => T(s, t, { x: 0.6, y, w: 12.1, h: 0.28, fontSize: 11, color: C.accent4 });
+const bullets = (s, items, x, y, w, h, fs = 16) => s.addText(items.map((t, i) => ({ text: t, options: { bullet: { indent: 18 }, breakLine: i < items.length - 1, paraSpaceAfter: 8 } })), { x, y, w, h, fontSize: fs, color: C.text1, valign: 'top', margin: 0 });
+
+// 1 표지
+const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x, y, w, h: 0.34, fill: { color: C.accent3 }, rectRadius: 0.06 });
+  T(s, t, { x, y, w, h: 0.34, fontSize: 12, bold: true, color: C.background1, align: 'center', valign: 'middle' }); };
+
+// 1 표지
+{ const s = pres.addSlide({ masterName: 'COVER' });
+  bubble(s, 6.27, 0.9, 0.8, 0.58);
+  T(s, '온톨로지 기반 AI 에이전트를 활용한', { x: 0.6, y: 1.75, w: 12.1, h: 0.9, fontSize: 40, bold: true, color: '9A968F', align: 'center', valign: 'middle' });
+  T(s, '데이터센터 초기 설계 검토 프레임워크 연구', { x: 0.6, y: 2.6, w: 12.1, h: 0.9, fontSize: 40, bold: true, color: '222222', align: 'center', valign: 'middle' });
+  T(s, '실무자가 개발한 검토 Micro-App의 통합과 종합 검토의견서 도출을 중심으로', { x: 0.6, y: 3.8, w: 12.1, h: 0.45, fontSize: 19, color: '333333', align: 'center' });
+  T(s, '디자인 컴퓨팅 연구계획서 발표', { x: 0.6, y: 4.3, w: 12.1, h: 0.35, fontSize: 13, color: '9A9A9A', align: 'center' });
+  s.addShape(pres.ShapeType.line, { x: 0.6, y: 5.75, w: 12.1, h: 0, line: { color: 'C8C8C8', width: 1 } });
+  T(s, [{ text: '공학대학원 건축학전공  임상철 (2026160492)', options: { bold: true } }, { text: '     |     ', options: { color: 'BBBBBB' } }, { text: '담당교수 김미정' }, { text: '     |     ', options: { color: 'BBBBBB' } }, { text: '2026년 12월' }], { x: 0.6, y: 6.0, w: 12.1, h: 0.4, fontSize: 13, color: '333333', align: 'center' });
+  s.addNotes('안녕하십니까. 온톨로지 기반 AI 에이전트를 활용한 데이터센터 초기 설계 검토 프레임워크 연구 계획을 발표하겠습니다.'); }
+
+// 2 연구 동기
+{ const s = content('연구 동기', '데이터센터 실무에서 기획·계획설계 단계에는 협력업체와 계약 전이라 전기·설비 검토가 늦고, 건축 규모를 가정으로 정해야 했습니다. 이후 정식 검토 결과가 다르면 전기실, 발전기실, 데이터홀의 규모와 층고가 바뀌었습니다. 그래서 협의하며 메모한 검토 방법을 앱 3종으로 만들어 시범 적용했습니다. 계산은 빨라졌지만, 조건이 바뀔 때 앱 사이의 영향 관계를 해석하는 일은 여전히 설계자의 경험에 남았습니다. 이것이 이번 연구의 출발점입니다.');
+  const st = [['협력업체 계약 전\n건축 규모를 가정으로 결정', C.accent5], ['정식 검토 후\n전기실·발전기실·데이터홀\n규모와 층고 변경', C.accent5], ['검토 방법을\n앱 3종으로 개발해\n시범 적용', C.accent4], ['새 문제:\n앱 사이 영향 관계의 해석은\n여전히 설계자의 경험', C.accent3]];
+  st.forEach((b, i) => { const x = 0.6 + i * 3.1;
+    s.addShape(pres.ShapeType.roundRect, { x, y: 1.75, w: 2.75, h: 2.4, fill: { color: b[1] }, rectRadius: 0.1 });
+    T(s, b[0], { x: x + 0.15, y: 1.75, w: 2.45, h: 2.4, fontSize: 16, bold: true, color: C.background1, align: 'center', valign: 'middle' });
+    if (i < 3) s.addShape(pres.ShapeType.rightArrow, { x: x + 2.77, y: 2.75, w: 0.3, h: 0.4, fill: { color: C.accent4 } }); });
+  T(s, '→  개별 앱의 지식을 연결하고, 종합 검토의견까지 도출하는 방법이 필요', { x: 0.6, y: 4.6, w: 12.1, h: 0.55, fontSize: 22, bold: true, color: C.accent1, align: 'center' });
+  T(s, '계산은 빨라졌지만, 수전용량이나 냉각 방식이 바뀔 때 어떤 순서로 무엇을 다시 검토할지는 앱이 알려 주지 않는다', { x: 0.6, y: 5.35, w: 12.1, h: 0.45, fontSize: 15, color: C.accent4, align: 'center' }); }
+
+// 3 연구 문제
+{ const s = content('연구 문제', '설계 지식은 선언적, 절차적, 상황적, 전략적 지식으로 구분됩니다. 제가 만든 앱은 입력값과 기준, 산식과 계산 순서는 명시화했지만, 조건과 연결 관계, 검토 순서와 판단은 앱 사이에서 연결되지 않습니다. 이를 세 가지 연구 질문으로 다룹니다.');
+  const k = [['선언적', '입력값·기준', true], ['절차적', '산식·계산 순서', true], ['상황적', '조건과 연결 관계', false], ['전략적', '검토 순서와 판단', false]];
+  k.forEach((c, i) => { const x = 0.6 + i * 3.1;
+    card(s, x, 1.55, 2.85, 1.45, c[0], c[1], { fill: c[2] ? C.background2 : 'F7F7F7', hs: 19, bs: 15, hc: c[2] ? C.text1 : C.accent1 }); });
+  T(s, '앱으로 명시화됨', { x: 0.6, y: 3.05, w: 5.95, h: 0.35, fontSize: 13, color: C.accent4, align: 'center' });
+  T(s, '앱 사이에서 연결되지 않음 → 설계자가 직접 해석', { x: 6.8, y: 3.05, w: 5.9, h: 0.35, fontSize: 13, bold: true, color: C.accent1, align: 'center' });
+  const q = [['RQ1', '개별 검토 앱의 지식을 온톨로지로 통합하면 설비·공간 사이의 상황적 지식(영향 관계)을 어떻게 표현할 수 있는가?'],
+    ['RQ2', 'LLM 기반 AI 에이전트가 앱과 온톨로지를 호출하여 근거와 산식이 담긴 종합 검토의견을 도출할 수 있는가?'],
+    ['RQ3', '이 방식은 수작업 검토나 앱만 쓰는 방식에 비해 검토 항목 식별, 영향 경로 추적, 근거 설명에서 어떤 차이를 보이는가?']];
+  q.forEach((c, i) => { const y = 3.65 + i * 0.95; tag(s, c[0], 0.6, y + 0.17);
+    T(s, c[1], { x: 1.7, y, w: 11.0, h: 0.75, fontSize: 16, color: C.text1, valign: 'middle' }); });
+  src(s, '지식 유형: de Jong & Ferguson-Hessler(1996), 이병수(2016)'); }
+
+// 4 필요성
+{ const s = content('연구의 필요성', '초기 계획설계의 결정은 건물 성능과 생애주기 비용에 가장 큰 영향을 줍니다. 데이터센터는 서버 공간과 기계·전기실 면적이 약 1대1이어서 초기 가정이 달라지면 건축 규모가 함께 바뀝니다. 전력 수요도 2030년까지 두 배 이상 늘 전망입니다. 그런데 지금은 경험, 유사 사례, 협력업체의 비공식 협조에 기대고 있어 일관성과 근거를 확인하기 어렵습니다.');
+  const w = [['초기 결정의 영향이 가장 큼', '건물 성능과 생애주기 비용', 'Bragança et al.(2014)'], ['서버 공간 : 기계·전기실\n≈ 1 : 1', '초기 가정이 바뀌면\n건축 규모와 계획도 바뀜', '김재성·이원재(2018)'], ['데이터센터 전력 수요\n2030년까지 2배 이상', '초기 검토의 정확성과\n신속성 요구 증가', 'IEA(2025)']];
+  w.forEach((c, i) => { const x = 0.6 + i * 4.1;
+    s.addShape(pres.ShapeType.roundRect, { x, y: 1.6, w: 3.9, h: 2.9, fill: { color: C.accent5 }, rectRadius: 0.1 });
+    T(s, c[0], { x: x + 0.2, y: 1.75, w: 3.5, h: 1.1, fontSize: 19, bold: true, color: C.background1, valign: 'middle', align: 'center' });
+    T(s, c[1], { x: x + 0.2, y: 2.9, w: 3.5, h: 0.9, fontSize: 15, color: C.background1, valign: 'middle', align: 'center' });
+    T(s, c[2], { x: x + 0.2, y: 3.95, w: 3.5, h: 0.35, fontSize: 12, color: C.accent6, align: 'center' }); });
+  card(s, 0.6, 4.85, 12.1, 1.5, '현재의 한계', '설계자의 경험, 유사 사례, 협력업체의 비공식 협조에 의존 → 검토 결과의 일관성과 근거를 확인하기 어려움', { fill: 'F7F7F7', hs: 18, bs: 16, hc: C.accent1 }); }
+
+// 5 연구 동향
+{ const s = content('연구 동향', '선행연구는 설계 지식의 구조화, AI 대안 생성, LLM과 온톨로지·에이전트, 데이터센터 공간구성과 냉각의 네 방향으로 이루어져 왔습니다. 다만 설비 용량의 산정을 공간 영향 검토로 잇고, 실무자가 만든 계산 도구를 온톨로지와 에이전트로 통합하는 연구는 확인되지 않았습니다.');
+  const H = (t) => ({ text: t, options: { bold: true, fill: { color: 'D9D9D9' }, color: '222222', align: 'center' } });
+  const rows = [[H('방향'), H('선행연구'), H('주요 내용'), H('본 연구와의 차이')],
+    ['설계 지식 구조화', '이병수 외(2016), 이용주(2020)', '매스 규모산정 지식의 BIM 구조화, 전문가 시스템 기반 친환경 설계지원', '건축 내부 지식 중심, 설비 연계는 다루지 않음'],
+    ['AI 대안 생성', '김혜정 외(2019)', 'AI 기반 디자인 대안 생성', '형태 대안 중심, 설비·공간 영향 검토는 대상 아님'],
+    ['LLM·온톨로지·에이전트', 'Chen et al.(2024), Dong et al.(2025)', 'LLM·온톨로지 결합 규정 검토, 다중 에이전트 BIM 설계 조정', '규정 해석·BIM 조작 중심, 계산 도구 연동과 설비 용량 산정은 다루지 않음'],
+    ['데이터센터 공간·냉각', '김재성·이원재(2018), 이명진(2021), Cai & Gou(2026)', '실 프로그램·공간구성, 냉각 전략 종합', '용량 산정과 조건 변경 검토 방법은 제시하지 않음']];
+  s.addTable(rows, { x: 0.6, y: 1.55, w: 12.1, colW: [2.2, 2.9, 3.6, 3.4], fontSize: 13, color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.75, color: 'BFBFBF' }, rowH: 0.75 });
+  T(s, [{ text: '연구 공백  ', options: { bold: true, color: C.accent1 } }, { text: '설비 용량 산정 → 공간 영향 검토를 잇고, 실무자가 만든 계산 도구를 온톨로지·에이전트로 통합하는 연구는 확인되지 않음' }], { x: 0.6, y: 5.6, w: 12.1, h: 0.7, fontSize: 17, color: C.text1 }); }
+
+// 6 연구 방법
+{ const s = content('연구 방법', '설계과학연구 절차에 따라 네 단계로 진행합니다. 1단계는 앱 3종의 지식 원본을 정리하고 계산을 API로 만드는 것, 2단계는 경량 온톨로지 구축, 3단계는 AI 에이전트 구성, 4단계는 비교 평가입니다. RQ1은 1·2단계, RQ2는 3단계, RQ3은 4단계에서 다룹니다.');
+  T(s, '설계과학연구(Peffers et al., 2007)의 절차: 산출물을 설계·개발하고 평가', { x: 0.6, y: 1.45, w: 12.1, h: 0.4, fontSize: 15, color: C.accent4 });
+  const st = [['① 앱 통합과\n지식 원본 정리', '입력값·산식·기준값·출처를 지식 문서로 단일화, 계산 함수 API화, 근거 수준(확인·가정) 기록', 'RQ1'],
+    ['② 경량 온톨로지 구축', '가정·시스템·계산 결과·공간·제약·근거·결정 개념 정의, LLM 후보 생성 → 연구자·전문가 승인, SPARQL·SHACL로 검증', 'RQ1'],
+    ['③ AI 에이전트 구성', '입력 누락 확인, 앱을 도구로 호출, 계산은 앱·관계는 온톨로지·설명은 LLM, 검토의견서 산출', 'RQ2'],
+    ['④ 비교 평가', '수작업(A) · LLM+앱(B) · LLM+앱+온톨로지(C) 비교, 식별률·영향 경로 정확도·근거 적합성·소요 시간', 'RQ3']];
+  st.forEach((c, i) => { const x = 0.6 + i * 3.1;
+    s.addShape(pres.ShapeType.roundRect, { x, y: 2.05, w: 2.85, h: 4.25, fill: { color: i === 3 ? 'F7F7F7' : C.background2 }, rectRadius: 0.1 });
+    T(s, c[0], { x: x + 0.15, y: 2.2, w: 2.55, h: 0.95, fontSize: 18, bold: true, color: C.text1, align: 'center', valign: 'middle' });
+    T(s, c[1], { x: x + 0.2, y: 3.25, w: 2.45, h: 2.4, fontSize: 14, color: '555555', valign: 'top' });
+    tag(s, c[2], x + 0.97, 5.75);
+    if (i < 3) s.addShape(pres.ShapeType.rightArrow, { x: x + 2.87, y: 3.95, w: 0.22, h: 0.36, fill: { color: C.accent4 } }); }); }
+
+// 7 프레임워크
+{ const s = content('프레임워크 개념', '프레임워크는 설계 조건 입력, AI 에이전트, 전문 계산 도구, 검토의견서로 이어집니다. 숫자는 앱이 계산하고, 관계는 온톨로지가 조회하며, LLM은 결과를 확인된 사실, 가정에 의존한 추정, 미확정 사항으로 나누어 설명합니다. 온톨로지 관계만으로 수치 결론을 내지 않게 하고, 근거 없이 단정한 답은 오답으로 분류합니다.');
+  img(s, 'fig_5_1_agent.png', 0.6, 1.5, 12.1, 3.84);
+  const r = [['계산', '전문 계산 도구(앱)'], ['관계', '경량 온톨로지'], ['설명', 'LLM: 확인된 사실 / 가정에 의존한 추정 / 미확정 사항']];
+  r.forEach((c, i) => { const x = 0.6 + [0, 3.1, 6.2][i]; const w = i === 2 ? 5.9 : 2.85;
+    s.addShape(pres.ShapeType.roundRect, { x, y: 5.5, w, h: 0.6, fill: { color: C.background2 }, rectRadius: 0.08 });
+    T(s, [{ text: c[0] + '  ', options: { bold: true, color: C.accent1 } }, { text: c[1] }], { x: x + 0.15, y: 5.5, w: w - 0.3, h: 0.6, fontSize: 15, color: C.text1, valign: 'middle', align: 'center' }); });
+  src(s, '<그림 1> 온톨로지 기반 AI 에이전트 프레임워크의 개념 (자료: 저자 작성)  ·  근거 없이 단정한 답변은 오답으로 분류', 6.35); }
+
+// 8 비교 평가
+{ const s = content('비교 평가 설계와 가설', '평가는 실제 데이터센터 시나리오인 수전용량 증설과 냉각 방식 변경에서 세 조건을 비교합니다. 계산 엔진과 참고 자료 접근은 같게 해서 온톨로지의 효과만 분리합니다. 건축 실무자를 대상으로 하고, 네 가지 지표를 측정해 반복측정 분산분석으로 검증합니다. 가설은 세 가지입니다.');
+  const c3 = [['A', '수작업 + 자료 검색'], ['B', 'LLM + 앱 연동\n(온톨로지 없음)'], ['C', 'LLM + 앱 + 온톨로지']];
+  T(s, '시나리오: 수전용량 증설, 냉각 방식 변경  ·  계산 엔진과 참고 자료 접근 조건은 동일', { x: 0.6, y: 1.45, w: 12.1, h: 0.4, fontSize: 15, color: C.accent4 });
+  c3.forEach((c, i) => card(s, 0.6 + i * 2.55, 2.0, 2.35, 1.9, '조건 ' + c[0], c[1], { fill: i === 2 ? C.accent2 : C.background2, hs: 18, bs: 15 }));
+  card(s, 8.4, 2.0, 4.3, 1.9, '측정 지표', '검토 항목 식별률 · 영향 경로 정확도\n근거 제시의 적합성 · 소요 시간', { fill: 'F7F7F7', hs: 18, bs: 15, hc: C.accent1 });
+  const h = [['H1', 'B와 C가 A보다 항목 식별률과 효율이 높다'], ['H2', 'C가 B보다 영향 관계 추적성과 근거 설명가능성이 높다'], ['H3', 'C가 A보다 주요 공간 제약의 탐지 정확도가 높다']];
+  h.forEach((c, i) => { const y = 4.2 + i * 0.6; tag(s, c[0], 0.6, y + 0.08, 0.8);
+    T(s, c[1], { x: 1.6, y, w: 11.1, h: 0.5, fontSize: 16, color: C.text1, valign: 'middle' }); });
+  T(s, '참가자: 건축 실무자(집단당 15명 이상 또는 반복측정)  ·  분석: 반복측정 분산분석, 효과크기와 신뢰구간 보고', { x: 0.6, y: 6.1, w: 12.1, h: 0.4, fontSize: 13, color: C.accent4 }); }
+
+// 9 기대 결과
+{ const s = content('기대 결과', '산출물은 네 가지입니다. 앱 3종의 통합 지식 문서, 설비와 공간의 관계를 담은 경량 온톨로지 스키마, 앱을 호출하는 AI 에이전트 프로토타입, 그리고 근거와 산식, 가정, 미확정 사항이 구분된 추적형 검토의견서 양식입니다. 유의한 차이가 나오지 않더라도 한계와 개선 방향의 근거로 분석하겠습니다.');
+  const o = [['통합 지식 문서', '앱 3종의 지식 사전'], ['경량 온톨로지 스키마', '설비·공간 관계'], ['AI 에이전트 프로토타입', '앱과 온톨로지를 호출'], ['추적형 검토의견서 양식', '근거·산식·가정·\n미확정 사항 구분']];
+  o.forEach((c, i) => { const x = 0.6 + i * 3.1;
+    s.addShape(pres.ShapeType.ellipse, { x: x + 1.0, y: 1.65, w: 0.85, h: 0.85, fill: { color: C.accent1 } });
+    T(s, String(i + 1), { x: x + 1.0, y: 1.65, w: 0.85, h: 0.85, fontSize: 26, bold: true, color: C.background1, align: 'center', valign: 'middle' });
+    card(s, x, 2.75, 2.85, 2.0, c[0], c[1], { hs: 17, bs: 15, hh: 0.8 }); });
+  card(s, 0.6, 5.1, 12.1, 1.3, '평가에서 기대하는 것', '온톨로지를 결합한 조건에서 영향 경로의 추적과 근거 설명이 향상될 것으로 기대 (유의한 차이가 없더라도 한계와 개선 방향으로 분석)', { fill: 'F7F7F7', hs: 17, bs: 15, hc: C.accent1 }); }
+
+// 10 기여
+{ const s = content('연구의 기여', '학문적으로는 실무자가 생성형 AI로 만든 도구의 지식을 선언적·절차적 단계에서 상황적·전략적 단계로 확장하는 통합 모델과, 계산·관계·설명을 나누어 맡기는 하이브리드 구조의 검증 방법을 제안합니다. 실무적으로는 협력업체 검토 전에도 근거 있는 종합 검토가 가능해져 설계 변경 위험을 줄이고, 개인의 경험을 조직의 자산으로 남길 수 있습니다. 다만 데이터센터 한 분야와 제가 만든 앱을 대상으로 하므로 일반화에는 한계가 있습니다.');
+  card(s, 0.6, 1.55, 5.9, 3.2, '학문적 기여', '① 실무자가 생성형 AI로 개발한 도구의 지식을\n선언적·절차적 → 상황적·전략적으로 확장하는 통합 모델\n\n② 계산(결정론적 도구)·관계(온톨로지)·설명(LLM)을\n나눈 하이브리드 구조의 검증 방법', { hs: 20, bs: 15, al: 'left' });
+  card(s, 6.8, 1.55, 5.9, 3.2, '실무적 기여', '협력업체 검토 전에도 근거 있는 종합 검토\n→ 설계 변경과 재작업 위험 감소\n\n개인의 경험에 머물던 검토 지식을\n조직이 함께 쓰는 자산으로', { hs: 20, bs: 15, al: 'left' });
+  card(s, 0.6, 5.0, 12.1, 1.35, '한계와 후속 연구', '데이터센터 한 분야와 연구자가 개발한 앱이 대상 → 일반화에 한계, 산업시설 등 다른 특수 시설로의 확장은 후속 연구', { fill: 'F7F7F7', hs: 17, bs: 15, hc: C.accent1 }); }
+
+// 11 참고문헌
+{ const s = content('참고문헌', '참고문헌은 13편입니다. 감사합니다.');
+  const R = ['김재성, 이원재. (2018). 2000년대 이후 국내 데이터센터의 실(room) 프로그램과 공간구성에 관한 연구. 한국문화공간건축학회논문집, 61, 149–157.',
+    '김혜정, 김미경, 전한종. (2019). 인공지능 기술을 활용한 BIM 설계의 디자인 대안 생성 프로세스에 관한 기초적 연구. 대한건축학회 학술발표대회 논문집, 39(2), 136–139.',
+    '이명진. (2021). 데이터센터의 공간구성. 대한설비공학회 동계학술발표대회 논문집, 160–163.',
+    '이병수. (2016). 건축기획단계 매스 규모산정을 위한 지식기반 BIM 시스템 구현 [석사학위논문, 한양대학교 대학원].',
+    '이병수, 지승열, 전한종. (2016). 건축기획 매스 규모산정의 설계지식 재현을 위한 지식기반 BIM 시스템 구현. 한국CDE학회 논문집, 21(3), 252–266.',
+    '이용주. (2020). 인공지능 기술의 전문가 시스템을 활용한 BIM 기반 친환경 건축 설계지원에 관한 연구 [박사학위논문, 한양대학교].',
+    'Bragança, L., Vieira, S. M., & Andrade, J. B. (2014). Early stage design decisions. The Scientific World Journal, 2014, 365364.',
+    'Cai, S., & Gou, Z. (2026). Towards energy-efficient data centers. Energy and Built Environment, 7, 206–226.',
+    'Chen, N., Lin, X., Jiang, H., & An, Y. (2024). Automated BIM compliance check through a LLM combined with deep learning and ontology. Buildings, 14(7), 1983.',
+    'de Jong, T., & Ferguson-Hessler, M. G. M. (1996). Types and qualities of knowledge. Educational Psychologist, 31(2), 105–113.',
+    'Dong, Y., Zhan, Z., Hu, Y., Doe, D. M., & Han, Z. (2025). AI BIM coordinator for non-expert interaction in building design using LLM-driven multi-agent systems. Automation in Construction, 180, 106563.',
+    'International Energy Agency. (2025). Energy and AI.',
+    'Peffers, K., Tuunanen, T., Rothenberger, M. A., & Chatterjee, S. (2007). A design science research methodology for information systems research. JMIS, 24(3), 45–77.'];
+  s.addText(R.map((t, i) => ({ text: t, options: { breakLine: i < R.length - 1, paraSpaceAfter: 3 } })), { x: 0.6, y: 1.5, w: 12.1, h: 5.3, fontSize: 11, color: '444444', valign: 'top', margin: 0 }); }
+
+(async () => { await pres.writeFile({ fileName: '../디자인컴퓨팅_김미정/디자인컴퓨팅_발표_2026160492_임상철.pptx' }); await applyTheme('../디자인컴퓨팅_김미정/디자인컴퓨팅_발표_2026160492_임상철.pptx', THEME); console.log('written'); })();
