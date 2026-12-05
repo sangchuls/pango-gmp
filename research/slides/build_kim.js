@@ -17,7 +17,7 @@ pres.defineSlideMaster({ title: 'CONTENT', background: { color: 'FFFFFF' }, obje
   { text: { text: '한양대학교 공학대학원 | 디자인 컴퓨팅', options: { x: 0.6, y: 7.05, w: 6, h: 0.3, fontSize: 10, color: '8C8C8C', margin: 0 } } }],
   slideNumber: { x: 12.2, y: 7.05, w: 0.5, h: 0.3, fontSize: 10, color: '8C8C8C', align: 'right' } });
 const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0 }, o));
-const SUB = {};
+const SUB = {"연구 동기": "관련 이슈에 관심을 가진 동기", "출발점: 개발한 검토 앱 3종": "연구 동기 · 선행 개발", "연구 문제": "What's the research problem to be addressed?", "연구의 필요성": "Why does it need addressing (significance)?", "연구 동향": "How are the current existing research?", "연구 방법": "How was the problem be addressed?", "프레임워크 개념": "How was the problem be addressed?", "비교 평가 설계와 가설": "How was the problem be addressed?", "기대 결과": "What are the expected outcomes of the research?", "연구의 기여": "What are the contributions to the area?"};
 const tw = (t, fs) => [...t].reduce((a, ch) => a + (/[\u3131-\uD79D]/.test(ch) ? 1.0 : (ch === ' ' ? 0.33 : 0.55)), 0) * fs / 72 * 1.02;
 const bubble = (s, x, y, w = 0.7, h = 0.5) => {
   s.addShape(pres.ShapeType.roundRect, { x, y, w, h, fill: { color: '8E8A84' }, rectRadius: 0.08 });
@@ -25,7 +25,7 @@ const bubble = (s, x, y, w = 0.7, h = 0.5) => {
   T(s, '•••', { x, y, w, h, fontSize: 13, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle' }); };
 const content = (title, notes) => { const s = pres.addSlide({ masterName: 'CONTENT' }); s.addText(title, { placeholder: 'title' });
   bubble(s, 0.6, 0.53);
-  const sub = SUB[title]; if (sub) T(s, sub, { x: 1.5 + Math.min(tw(title, 30), 9.5) + 0.2, y: 0.62, w: 3, h: 0.4, fontSize: 12, color: '8C8C8C', valign: 'bottom' });
+  const sub = SUB[title]; if (sub) T(s, sub, { x: 1.5 + Math.min(tw(title, 30), 9.5) + 0.2, y: 0.62, w: 12.7 - (1.7 + Math.min(tw(title, 30), 9.5)), h: 0.4, fontSize: 12, color: '8C8C8C', valign: 'bottom' });
   if (notes) s.addNotes(notes); return s; };
 const card = (s, x, y, w, h, head, body, o = {}) => {
   s.addShape(pres.ShapeType.roundRect, { x, y, w, h, fill: { color: o.fill || C.background2 }, rectRadius: 0.1 });
@@ -61,6 +61,19 @@ const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x,
   T(s, '→  개별 앱의 지식을 연결하고, 종합 검토의견까지 도출하는 방법이 필요', { x: 0.6, y: 4.6, w: 12.1, h: 0.55, fontSize: 22, bold: true, color: C.accent1, align: 'center' });
   T(s, '계산은 빨라졌지만, 수전용량이나 냉각 방식이 바뀔 때 어떤 순서로 무엇을 다시 검토할지는 앱이 알려 주지 않는다', { x: 0.6, y: 5.35, w: 12.1, h: 0.45, fontSize: 15, color: C.accent4, align: 'center' }); }
 
+
+// 2-1 앱 3종
+{ const s = content('출발점: 개발한 검토 앱 3종', '이 연구의 출발점은 제가 직접 개발해 시범 적용 중인 검토 앱 3종입니다. 전력 이중화 앱은 전기실 평면, 데이터홀 단면 앱은 층고와 건물 규모, 발전기실 급·배기 앱은 입면과 층고를 검토합니다. 각 앱은 입력값과 산식을 명시화했지만 서로 연결되어 있지 않아, 한 조건이 바뀔 때 다른 앱의 결과가 어떻게 바뀌는지는 설계자가 직접 판단해야 합니다.');
+  const A = [['fig_app1_b_diagram_crop.png', 'A 전력 이중화 검토', '이중화·변압기 → 전기실(평면)'], ['fig_caseB_crop.png', 'B 데이터홀 단면 검토', '랙·냉각 장비 → 층고·건물 규모'], ['fig_caseC_crop.png', 'C 발전기실 급·배기 계산', '급·배기 풍량 → 입면·층고']];
+  A.forEach((c, i) => { const x = 0.6 + i * 4.1;
+    s.addShape(pres.ShapeType.rect, { x, y: 1.5, w: 3.9, h: 2.75, fill: { color: 'F4F4F4' }, line: { color: 'D4D4D4', width: 0.75 } });
+    img(s, c[0], x + 0.05, 1.55, 3.8, 2.65);
+    T(s, c[1], { x, y: 4.35, w: 3.9, h: 0.4, fontSize: 16, bold: true, color: C.text1, align: 'center' });
+    T(s, c[2], { x, y: 4.75, w: 3.9, h: 0.35, fontSize: 13, color: C.accent4, align: 'center' }); });
+  const H = (t) => ({ text: t, options: { bold: true, fill: { color: 'D9D9D9' }, color: '222222', align: 'center' } });
+  s.addTable([[H('명시화된 지식'), H('연결되지 않은 지식')], [{ text: '선언적(입력값·기준), 절차적(산식·계산 순서): 앱마다 구현', options: { align: 'center' } }, { text: '상황적(앱 사이 영향 관계), 전략적(검토 순서·종합 판단): 설계자가 해석', options: { align: 'center', bold: true, color: '5E5A55' } }]],
+    { x: 0.6, y: 5.3, w: 12.1, colW: [6.05, 6.05], fontSize: 13, color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.75, color: 'BFBFBF' }, rowH: 0.45 });
+  src(s, '자료: 저자 개발 앱 실행 화면, 2026.11 (시범 적용 단계)'); }
 // 3 연구 문제
 { const s = content('연구 문제', '설계 지식은 선언적, 절차적, 상황적, 전략적 지식으로 구분됩니다. 제가 만든 앱은 입력값과 기준, 산식과 계산 순서는 명시화했지만, 조건과 연결 관계, 검토 순서와 판단은 앱 사이에서 연결되지 않습니다. 이를 세 가지 연구 질문으로 다룹니다.');
   const k = [['선언적', '입력값·기준', true], ['절차적', '산식·계산 순서', true], ['상황적', '조건과 연결 관계', false], ['전략적', '검토 순서와 판단', false]];
