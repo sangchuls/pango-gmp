@@ -17,7 +17,7 @@ pres.defineSlideMaster({ title: 'CONTENT', background: { color: 'FFFFFF' }, obje
   { text: { text: '한양대학교 공학대학원 | 디자인 컴퓨팅', options: { x: 0.6, y: 7.05, w: 6, h: 0.3, fontSize: 10, color: '8C8C8C', margin: 0 } } }],
   slideNumber: { x: 12.2, y: 7.05, w: 0.5, h: 0.3, fontSize: 10, color: '8C8C8C', align: 'right' } });
 const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0 }, o));
-const SUB = {"연구 동기": "관련 이슈에 관심을 가진 동기", "분석틀과 예비 점검": "연구 문제의 도출 근거", "출발점: 개발한 검토 앱 3종": "연구 동기 · 선행 개발", "연구 문제": "What's the research problem to be addressed?", "연구의 필요성": "Why does it need addressing (significance)?", "연구 동향": "How are the current existing research?", "연구 방법": "How was the problem be addressed?", "프레임워크 개념": "How was the problem be addressed?", "비교 평가 설계와 가설": "How was the problem be addressed?", "예비 시제품: DC 통합검토 온톨로지": "예비 단계 · 평가 범위 제외", "기대 결과": "What are the expected outcomes of the research?", "연구의 기여": "What are the contributions to the area?"};
+const SUB = {"연구 동기": "관련 이슈에 관심을 가진 동기", "분석틀과 예비 점검": "연구 문제의 도출 근거", "데이터센터 공간구성과 앱의 위치": "스페이스 프로그램", "출발점: 개발한 검토 앱 3종": "연구 동기 · 선행 개발", "연구 문제": "What's the research problem to be addressed?", "연구의 필요성": "Why does it need addressing (significance)?", "연구 동향": "How are the current existing research?", "연구 방법": "How was the problem be addressed?", "프레임워크 개념": "How was the problem be addressed?", "비교 평가 설계와 가설": "How was the problem be addressed?", "예비 시제품: DC 통합검토 온톨로지": "예비 단계 · 평가 범위 제외", "기대 결과": "What are the expected outcomes of the research?", "연구의 기여": "What are the contributions to the area?"};
 const tw = (t, fs) => [...t].reduce((a, ch) => a + (/[\u3131-\uD79D]/.test(ch) ? 1.0 : (ch === ' ' ? 0.33 : 0.55)), 0) * fs / 72 * 1.02;
 const bubble = (s, x, y, w = 0.7, h = 0.5) => {
   s.addShape(pres.ShapeType.roundRect, { x, y, w, h, fill: { color: '8E8A84' }, rectRadius: 0.08 });
@@ -66,16 +66,25 @@ const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x,
 
 // 2-1 앱 3종
 { const s = content('출발점: 개발한 검토 앱 3종', '이 연구의 출발점은 제가 직접 개발해 시범 적용 중인 검토 앱 3종입니다. 전력 이중화 앱은 전기실 평면, 데이터홀 단면 앱은 층고와 건물 규모, 발전기실 급·배기 앱은 입면과 층고를 검토합니다. 각 앱은 입력값과 산식을 명시화했지만 서로 연결되어 있지 않아, 한 조건이 바뀔 때 다른 앱의 결과가 어떻게 바뀌는지는 설계자가 직접 판단해야 합니다.');
-  const A = [['fig_app1_b_diagram_crop.png', 'A 전력 이중화 검토', '이중화·변압기 → 전기실(평면)'], ['fig_caseB_crop.png', 'B 데이터홀 단면 검토', '랙·냉각 장비 → 층고·건물 규모'], ['fig_caseC_crop.png', 'C 발전기실 급·배기 계산', '급·배기 풍량 → 입면·층고']];
+  const A = [['fig_app1_b_diagram_crop.png', 'A 전력 이중화 검토', '이중화·변압기 → 전기실(평면)', 'power-redundancy-calculator.vercel.app'], ['fig_caseB_crop.png', 'B 데이터홀 단면 검토', '랙·냉각 장비 → 층고·건물 규모', 'datahall-section-check.vercel.app'], ['fig_caseC_crop.png', 'C 발전기실 급·배기 계산', '급·배기 풍량 → 입면·층고', 'generator-calc.vercel.app']];
   A.forEach((c, i) => { const x = 0.6 + i * 4.1;
     s.addShape(pres.ShapeType.rect, { x, y: 1.5, w: 3.9, h: 2.75, fill: { color: 'F4F4F4' }, line: { color: 'D4D4D4', width: 0.75 } });
     img(s, c[0], x + 0.05, 1.55, 3.8, 2.65);
     T(s, c[1], { x, y: 4.35, w: 3.9, h: 0.4, fontSize: 16, bold: true, color: C.text1, align: 'center' });
-    T(s, c[2], { x, y: 4.75, w: 3.9, h: 0.35, fontSize: 13, color: C.accent4, align: 'center' }); });
+    T(s, c[2], { x, y: 4.72, w: 3.9, h: 0.32, fontSize: 13, color: C.accent4, align: 'center' });
+    T(s, [{ text: c[3], options: { hyperlink: { url: 'https://' + c[3] }, color: '3A3836', underline: true } }], { x, y: 5.04, w: 3.9, h: 0.28, fontSize: 11, align: 'center' }); });
   const H = (t) => ({ text: t, options: { bold: true, fill: { color: 'D9D9D9' }, color: '222222', align: 'center' } });
   s.addTable([[H('명시화된 지식'), H('연결되지 않은 지식')], [{ text: '선언적(입력값·기준), 절차적(산식·계산 순서): 앱마다 구현', options: { align: 'center' } }, { text: '상황적(앱 사이 영향 관계), 전략적(검토 순서·종합 판단): 설계자가 해석', options: { align: 'center', bold: true, color: '5E5A55' } }]],
-    { x: 0.6, y: 5.3, w: 12.1, colW: [6.05, 6.05], fontSize: 13, color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.75, color: 'BFBFBF' }, rowH: 0.45 });
+    { x: 0.6, y: 5.45, w: 12.1, colW: [6.05, 6.05], fontSize: 13, color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.75, color: 'BFBFBF' }, rowH: 0.45 });
   src(s, '자료: 저자 개발 앱 실행 화면, 2026.11 (시범 적용 단계)'); }
+// 2-2 공간구성과 앱의 검토 위치
+{ const s = content('데이터센터 공간구성과 앱의 위치', '');
+  img(s, 'fig_2_1_space.png', 0.6, 1.5, 12.1, 3.6);
+  const r = [['A 전력 이중화', '서포팅 인프라 · 전기실 평면'], ['B 데이터홀 단면', '볼륨(층고) · 건물 규모'], ['C 발전기실 급·배기', '서포팅 인프라 · 입면과 층고']];
+  r.forEach((c, i) => { const x = 0.6 + i * 4.1;
+    s.addShape(pres.ShapeType.roundRect, { x, y: 5.3, w: 3.9, h: 0.75, fill: { color: C.background2 }, rectRadius: 0.08 });
+    T(s, [{ text: c[0], options: { bold: true, color: C.text1, breakLine: true, align: 'center' } }, { text: c[1], options: { color: '555555', align: 'center' } }], { x: x + 0.1, y: 5.3, w: 3.7, h: 0.75, fontSize: 13, align: 'center', valign: 'middle' }); });
+  src(s, '자료: 이명진(2021)의 그림 1을 참고하여 재구성, 면적 비율은 김재성·이원재(2018)', 6.4); }
 // 3-1 분석틀과 예비 점검
 { const s = content('분석틀과 예비 점검', '연구 문제는 직관이 아니라 분석틀로 점검해서 찾았습니다. 분석틀은 지식이 만들어져 쓰이기까지의 흐름, 즉 명시화, 구현, 검증, 공유·개선의 네 관점과 열두 요소로 구성했습니다. 명시화는 노나카와 다케우치의 표출화 개념과 이병수 외의 설계지식 재현 연구에서, 구현은 이병수 외의 지식기반 시스템 구현에서, 검증과 공유·개선은 Peffers의 설계과학연구 절차 중 평가와 소통 단계에서 가져왔습니다. 각 요소는 화면과 소스코드로 확인해 충족, 부분 충족, 미흡으로 판정했고, 적용되지 않는 요소는 해당 없음으로 빼고 셌습니다. 2026년 11월 버전 기준으로 미흡은 없었지만 네 항목이 부분 충족이었고, 무엇보다 앱 사이의 영향 관계는 개별 앱을 보는 이 분석틀로는 다룰 수 없었습니다. 이것이 연구 문제입니다.');
   const H = (t) => ({ text: t, options: { bold: true, fill: { color: 'D9D9D9' }, color: '222222', align: 'center' } });
@@ -150,7 +159,7 @@ const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x,
   r.forEach((c, i) => { const x = 0.6 + [0, 3.1, 6.2][i]; const w = i === 2 ? 5.9 : 2.85;
     s.addShape(pres.ShapeType.roundRect, { x, y: 5.5, w, h: 0.6, fill: { color: C.background2 }, rectRadius: 0.08 });
     T(s, [{ text: c[0] + '  ', options: { bold: true, color: C.accent1 } }, { text: c[1] }], { x: x + 0.15, y: 5.5, w: w - 0.3, h: 0.6, fontSize: 15, color: C.text1, valign: 'middle', align: 'center' }); });
-  src(s, '<그림 2> 온톨로지 기반 AI 에이전트 프레임워크의 개념 (자료: 저자 작성)  ·  근거 없이 단정한 답변은 오답으로 분류', 6.35); }
+  src(s, '<그림 3> 온톨로지 기반 AI 에이전트 프레임워크의 개념 (자료: 저자 작성)  ·  근거 없이 단정한 답변은 오답으로 분류', 6.35); }
 
 
 // 8-1 예비 시제품
@@ -160,7 +169,8 @@ const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x,
   T(s, '구조: 계산은 앱, 확정 지식은 온톨로지, 참고 원문은 서재', { x: 0.6, y: 5.15, w: 4.3, h: 0.5, fontSize: 12, color: C.accent4, align: 'center' });
   T(s, '실행 예시: 가상 조건 질의 → 앱 호출 → 계산값·근거 링크가 붙은 검토 답변', { x: 5.1, y: 5.15, w: 7.6, h: 0.5, fontSize: 12, color: C.accent4, align: 'center' });
   card(s, 0.6, 5.8, 12.1, 0.8, '임시 시제품(JSON 기반) · 도구 호출 동작까지 확인 · 평가 범위 제외 · OWL/RDF·SHACL 구현은 본 연구에서 수행', '', { fill: 'F7F7F7', hs: 14, hh: 0.5, hc: C.accent1 });
-  src(s, '자료: 저자 작성 시제품 운영 안내서 화면, 저자 개발 시제품 실행 화면(가상 조건 질의), 2026.12', 6.68); }
+  src(s, '자료: 저자 개발 시제품의 운영 안내서와 실행 화면(가상 조건 질의), 2026.12', 6.68);
+  T(s, [{ text: '시제품 주소: ', options: { color: C.accent4 } }, { text: 'dc-infra-ontolog.vercel.app', options: { hyperlink: { url: 'https://dc-infra-ontolog.vercel.app' }, color: '3A3836', underline: true } }], { x: 7.7, y: 6.68, w: 5.0, h: 0.28, fontSize: 11, align: 'right' }); }
 // 8 비교 평가
 { const s = content('비교 평가 설계와 가설', '평가는 실제 데이터센터 시나리오인 수전용량 증설과 냉각 방식 변경에서 세 조건을 비교합니다. 계산 엔진과 참고 자료 접근은 같게 해서 온톨로지의 효과만 분리합니다. 건축 실무자를 대상으로 하고, 네 가지 지표를 측정해 반복측정 분산분석으로 검증합니다. 가설은 세 가지입니다.');
   const c3 = [['A', '수작업 + 자료 검색'], ['B', 'LLM + 앱 연동\n(온톨로지 없음)'], ['C', 'LLM + 앱 + 온톨로지']];

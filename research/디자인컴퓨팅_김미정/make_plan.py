@@ -11,7 +11,7 @@ def fonts(rpr,a,e):
     rf=rpr.find(qn('w:rFonts'))
     if rf is None: rf=OxmlElement('w:rFonts'); rpr.insert(0,rf)
     for k,v in (('ascii',a),('hAnsi',a),('eastAsia',e),('cs',a)): rf.set(qn('w:'+k),v)
-n=d.styles['Normal']; n.font.size=Pt(10); fonts(n.element.get_or_add_rPr(),'Times New Roman','바탕'); n.paragraph_format.line_spacing=1.35; n.paragraph_format.space_after=Pt(2)
+n=d.styles['Normal']; n.font.size=Pt(10); fonts(n.element.get_or_add_rPr(),'Times New Roman','바탕'); n.paragraph_format.line_spacing=1.3; n.paragraph_format.space_after=Pt(2)
 for nm,sz in (('Heading 1',12.5),('Heading 2',11)):
     st=d.styles[nm]; st.font.size=Pt(sz); st.font.bold=True; st.font.color.rgb=RGBColor(0,0,0); fonts(st.element.get_or_add_rPr(),'맑은 고딕','맑은 고딕')
     st.paragraph_format.space_before=Pt(9); st.paragraph_format.space_after=Pt(3); st.paragraph_format.keep_with_next=True; st.paragraph_format.line_spacing=1.2
@@ -23,7 +23,23 @@ def fld(p,code):
         elif kind=='t': r.text='1'
         else: fc=OxmlElement('w:fldChar'); fc.set(qn('w:fldCharType'),kind); r._r.append(fc)
 fp.add_run('- ').font.size=Pt(9); fld(fp,' PAGE '); fp.add_run(' -').font.size=Pt(9)
+FNS=[]
+import re as _re
+def _fnref(p,text):
+    FNS.append(text); r=p.add_run(); rpr=r._r.get_or_add_rPr(); va=OxmlElement('w:vertAlign'); va.set(qn('w:val'),'superscript'); rpr.append(va)
+    fr=OxmlElement('w:footnoteReference'); fr.set(qn('w:id'),str(len(FNS))); r._r.append(fr)
 def P(t,size=None,bold=False,align=None,sa=2,sb=0,first=0.5,color=None):
+    if '[[' in t:
+        p=P('',size,bold,align,sa,sb,first,color); p.runs[0]._r.getparent().remove(p.runs[0]._r)
+        for k,part in enumerate(_re.split(r'\[\[(.*?)\]\]',t)):
+            if k%2: _fnref(p,part)
+            elif part:
+                r=p.add_run(part); r.font.bold=bold
+                if size: r.font.size=Pt(size)
+                if color: r.font.color.rgb=RGBColor.from_string(color)
+        return p
+    return _P(t,size,bold,align,sa,sb,first,color)
+def _P(t,size=None,bold=False,align=None,sa=2,sb=0,first=0.5,color=None):
     p=d.add_paragraph(); p.paragraph_format.space_after=Pt(sa); p.paragraph_format.space_before=Pt(sb)
     if align is not None: p.alignment=align
     else: p.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -38,7 +54,7 @@ def H(t,note=None):
         r=h.add_run('   '+note); r.font.size=Pt(8.5); r.font.bold=False; r.font.color.rgb=RGBColor(0x80,0x80,0x80)
     return h
 def cap(t,above=True):
-    p=P(t,9,False,WD_ALIGN_PARAGRAPH.CENTER,sa=2 if above else 4,sb=4 if above else 1,first=0); p.paragraph_format.keep_with_next=above
+    p=P(t,9,False,WD_ALIGN_PARAGRAPH.CENTER,sa=2 if above else 4,sb=4 if above else 1,first=0); p.paragraph_format.keep_with_next=True
 def SRC(t): P(t,8,align=WD_ALIGN_PARAGRAPH.CENTER,sa=4,first=0)
 def blank(): P('',first=0,sa=0)
 def TABLE(rows,widths):
@@ -71,8 +87,8 @@ P('필자는 건축설계 실무에서 데이터센터 프로젝트를 수행하
 
 blank()
 p=P('',first=0,align=WD_ALIGN_PARAGRAPH.CENTER,sa=0,sb=2); p.paragraph_format.keep_with_next=True; p.paragraph_format.line_spacing=1.0
-p.add_run().add_picture(FIG+'fig_plan_apps.png',width=Cm(16.0))
-cap('<그림 1> 개발한 검토 앱 3종의 실행 화면: (a) 전력 이중화, (b) 데이터홀 단면, (c) 발전기실 급·배기',False)
+p.add_run().add_picture(FIG+'fig_plan_apps.png',width=Cm(15.0))
+cap('<그림 1> 개발한 검토 앱 3종의 실행 화면: (a) 전력 이중화[[사례 A 전력 이중화 검토 앱: https://power-redundancy-calculator.vercel.app]], (b) 데이터홀 단면[[사례 B 데이터홀 단면 검토 앱: https://datahall-section-check.vercel.app]], (c) 발전기실 급·배기[[사례 C 발전기실 급·배기 계산 앱: https://generator-calc.vercel.app (접속 주소는 모두 2026년 12월 기준)]]',False)
 SRC('자료: 저자 개발 앱 실행 화면, 2026.11 (시범 적용 단계)')
 blank()
 
@@ -94,7 +110,13 @@ for q in ('RQ1. 개별 검토 앱의 지식을 온톨로지로 통합하면 설�
     P(q,first=0).paragraph_format.left_indent=Cm(0.5)
 
 H('3. 연구의 필요성','Why does it need addressing (significance)? (왜 해결이 필요한지)')
-P('초기 계획설계 단계의 결정은 건물의 성능과 생애주기 비용에 미치는 영향이 가장 크다(Bragança et al., 2014). 특히 데이터센터처럼 설비·전기 공간의 비중이 큰 특수 시설은 메인 층의 서버 공간과 기계·전기실 면적이 일반적으로 1:1로 요구되어(김재성·이원재, 2018), 초기 가정이 달라지면 건축 규모와 계획이 함께 바뀐다. 전 세계 데이터센터 전력 수요가 2030년까지 두 배 이상 늘어날 전망이어서(International Energy Agency, 2025) 이러한 초기 검토의 정확성과 신속성에 대한 요구도 커지고 있다. 현재는 설계자의 경험, 유사 사례, 협력업체의 비공식 협조에 기대고 있어 검토 결과의 일관성과 근거를 확인하기 어렵다.')
+P('초기 계획설계 단계의 결정은 건물의 성능과 생애주기 비용에 미치는 영향이 가장 크다(Bragança et al., 2014). 특히 데이터센터처럼 설비·전기 공간의 비중이 큰 특수 시설은 메인 층의 서버 공간과 기계·전기실 면적이 일반적으로 1:1로 요구되어(김재성·이원재, 2018), 초기 가정이 달라지면 건축 규모와 계획이 함께 바뀐다. 전 세계 데이터센터 전력 수요가 2030년까지 두 배 이상 늘어날 전망이어서(International Energy Agency, 2025) 이러한 초기 검토의 정확성과 신속성에 대한 요구도 커지고 있다. 현재는 설계자의 경험, 유사 사례, 협력업체의 비공식 협조에 기대고 있어 검토 결과의 일관성과 근거를 확인하기 어렵다. 본 연구의 앱 3종은 이 가운데 층고를 정하는 데이터홀(볼륨)과 서포팅 인프라를 검토한다(<그림 2>).')
+blank()
+p=P('',first=0,align=WD_ALIGN_PARAGRAPH.CENTER,sa=0,sb=2); p.paragraph_format.keep_with_next=True; p.paragraph_format.line_spacing=1.0
+p.add_run().add_picture(FIG+'fig_2_1_space.png',width=Cm(13.0))
+cap('<그림 2> 데이터센터의 공간구성과 앱 3종의 검토 위치',False)
+SRC('자료: 이명진(2021)의 그림 1을 참고하여 재구성, 면적 비율은 김재성·이원재(2018)')
+blank()
 
 H('4. 연구 동향','How are the current existing research? (연구동향 파악)')
 P('선행연구는 크게 네 방향으로 이루어져 왔다. 첫째, 설계 지식을 BIM 등의 도구로 구조화하는 연구로, 이병수 외(2016)는 매스 규모산정 지식을 지식기반 BIM 시스템으로 재현하였고 이용주(2020)는 전문가 시스템을 친환경 설계지원에 적용하였다. 둘째, AI를 활용한 설계 대안 생성(김혜정 외, 2019)이 있다. 셋째, 대규모 언어 모델을 활용한 연구로, Chen et al.(2024)은 LLM, 딥러닝, 온톨로지를 결합해 BIM 규정 적합성을 검토하였고 Dong et al.(2025)은 LLM 다중 에이전트로 BIM 설계 조정을 지원하였다. 넷째, 데이터센터 분야에서는 국내 사례의 실 프로그램과 공간구성(김재성·이원재, 2018; 이명진, 2021)과 냉각 전략(Cai & Gou, 2026)이 정리되었다. 다만 설비 용량의 산정을 공간 영향의 검토로 잇고, 실무자가 개발한 계산 도구를 온톨로지와 에이전트로 통합하는 연구는 확인되지 않았다. 선행연구는 지식의 구조화 방식, 설비 용량 산정과 공간 영향 검토의 포함 여부, 계산 도구와의 연동 여부를 기준으로 비교하였으며, 본 연구가 차용하는 점과 본 연구와의 차이는 <표 2>와 같다.')
@@ -111,20 +133,27 @@ TABLE([['저자(연도)','주요 내용','본 연구의 차용점','본 연구�
 blank()
 
 H('5. 연구 방법','How was the problem be addressed? (연구방법)')
-P('연구는 설계과학연구(Peffers et al., 2007)의 절차를 따라 산출물을 설계·개발하고 평가하며, 다음 네 단계로 진행한다(<그림 2>).')
+P('연구는 설계과학연구(Peffers et al., 2007)의 절차를 따라 산출물을 설계·개발하고 평가하며, 다음 네 단계로 진행한다(<그림 3>).')
 for t in ('1단계 앱 통합과 지식 원본 정리: 개발된 앱 3종의 입력값, 산식, 기준값, 출처를 Markdown 지식 문서로 정리해 지식 원본을 단일화하고, 앱의 계산 함수를 호출 가능한 형태(API)로 정리한다. 이 과정에서 앱 사이의 중복 산식을 제거하고 기준값의 근거 수준(확인·가정)을 기록한다.',
  '2단계 경량 온톨로지 구축: 설계 가정, 전문 시스템, 계산 결과, 공간, 제약, 근거, 설계 결정을 핵심 개념으로 정의한다. 지식 문서에서 LLM이 클래스·속성·관계의 후보를 생성하고 연구자와 전문가가 수정·승인하며(OWL/RDF), 역량 질문에 대한 SPARQL 응답과 SHACL 검사로 검증한다.',
  '3단계 AI 에이전트 구성: 입력 조건의 누락을 확인하고 앱을 도구로 호출하며, 수치 계산은 앱이, 관계 조회는 온톨로지가 맡고 LLM은 결과를 확인된 사실, 가정에 의존한 추정, 미확정 사항으로 구분해 설명한다. 최종 산출물은 입력 가정, 산정 결과와 근거, 영향받는 공간, 추가 확인 사항을 담은 검토의견서이다.',
  '4단계 비교 평가: 실제 데이터센터 시나리오(수전용량 증설, 냉각 방식 변경)에서 세 조건을 비교한다. A는 수작업과 자료 검색, B는 LLM과 앱 연동(온톨로지 없음), C는 LLM·앱·온톨로지 결합이며, 계산 엔진과 참고 자료 접근 조건은 같게 하여 온톨로지의 추가 효과를 분리한다. 참가자는 건축 실무자로 하되 집단당 15명 이상 또는 반복측정 설계로 계획하고, 검토 항목 식별률, 영향 경로 정확도, 근거 제시의 적합성, 소요 시간을 측정한다. 검토 항목 식별률은 시나리오별 정답 항목 중 참가자가 식별한 비율, 영향 경로 정확도는 정답 경로 중 올바르게 추적한 비율로 정의하고, 근거 제시의 적합성은 사전에 정한 평가 기준표에 따라 두 명 이상의 평가자가 판정하며 평가자 간 일치도를 함께 보고한다. 조건 간 차이는 반복측정 분산분석(자료 분포에 따라 혼합효과모형 또는 비모수 검정)으로 검증하고 효과크기와 신뢰구간을 함께 보고한다. 연구 가설은 B와 C가 A보다 항목 식별률과 효율이 높고(H1), C가 B보다 영향 관계 추적성과 근거 설명가능성이 높으며(H2), C가 A보다 주요 공간 제약의 탐지 정확도가 높다(H3)는 것이다.'):
     p=P(t,first=0); p.paragraph_format.left_indent=Cm(0.4)
-P('연구 문제와 연구 단계의 대응은 다음과 같다. RQ1은 1단계와 2단계, RQ2는 3단계, RQ3은 4단계에서 다루며, 각 연구 질문이 다루는 구성 요소를 <그림 2>에 표시하였다. 예비 점검에서 부분 충족으로 판정된 항목은 1~3단계의 설계 요구사항으로 반영하고, 개발 후 같은 분석틀로 다시 점검한다. 판정의 신뢰도를 위해 두 번째 평가자가 같은 기준으로 독립 판정하고 평가자 간 일치도를 Cohen의 kappa(Cohen, 1960)로 확인한다. 앱은 사용자 의견을 반영해 지속적으로 개선되므로, 점검과 평가는 시점별로 버전을 고정하여 수행한다.')
+P('연구 문제와 연구 단계의 대응은 다음과 같다. RQ1은 1단계와 2단계, RQ2는 3단계, RQ3은 4단계에서 다루며, 각 연구 질문이 다루는 구성 요소를 <그림 3>에 표시하였다. 예비 점검에서 부분 충족으로 판정된 항목은 1~3단계의 설계 요구사항으로 반영하고, 개발 후 같은 분석틀로 다시 점검한다. 판정의 신뢰도를 위해 두 번째 평가자가 같은 기준으로 독립 판정하고 평가자 간 일치도를 Cohen의 kappa(Cohen, 1960)로 확인한다. 앱은 사용자 의견을 반영해 지속적으로 개선되므로, 점검과 평가는 시점별로 버전을 고정하여 수행한다.')
 blank()
 p=P('',first=0,align=WD_ALIGN_PARAGRAPH.CENTER,sa=0,sb=2); p.paragraph_format.keep_with_next=True; p.paragraph_format.line_spacing=1.0
-p.add_run().add_picture(FIG+'fig_5_1_agent_rq.png',width=Cm(15.0))
-cap('<그림 2> 온톨로지 기반 AI 에이전트 프레임워크의 개념',False)
+p.add_run().add_picture(FIG+'fig_5_1_agent_rq.png',width=Cm(14.0))
+cap('<그림 3> 온톨로지 기반 AI 에이전트 프레임워크의 개념',False)
 SRC('자료: 저자 작성')
 blank()
-P('온톨로지의 관계는 설계 지식의 표현이지 물리적 인과관계의 실증이 아니므로, 에이전트가 관계망만으로 수치적 결론을 만들지 않도록 하고 근거 없이 단정한 답변은 오답으로 분류한다. 예비 단계로 필자는 자체 개발한 계산 앱을 에이전트의 도구로 연결하고(본 연구의 사례 3종 포함) 수전용량 검토 사례의 관계를 JSON 형식의 지식 파일로 정리한 임시 시제품을 만들어 도구 호출이 동작하는 수준까지 확인하였다. 이 시제품에는 지식을 사람이 승인한 뒤에만 반영하고, 숫자는 앱의 계산 결과만 사용하며, 문서에서 가져온 지식은 출처와 인용문을 원문과 대조하는 규칙을 두었다. 다만 OWL/RDF와 SHACL 기반의 구현은 본 연구에서 수행할 계획이며, 시제품은 평가 범위에 포함하지 않고 검토의견서의 품질도 아직 검증하지 않았다.')
+P('온톨로지의 관계는 설계 지식의 표현이지 물리적 인과관계의 실증이 아니므로, 에이전트가 관계망만으로 수치적 결론을 만들지 않도록 하고 근거 없이 단정한 답변은 오답으로 분류한다. 예비 단계로 필자는 자체 개발한 계산 앱을 에이전트의 도구로 연결하고(본 연구의 사례 3종 포함) 수전용량 검토 사례의 관계를 JSON 형식의 지식 파일로 정리한 임시 시제품[[DC 통합검토 온톨로지 시제품(설계검토 에이전트): https://dc-infra-ontolog.vercel.app (평가 범위 제외)]]을 만들어 도구 호출이 동작하는 수준까지 확인하였다(<그림 4>). 이 시제품에는 지식을 사람이 승인한 뒤에만 반영하고, 숫자는 앱의 계산 결과만 사용하며, 문서에서 가져온 지식은 출처와 인용문을 원문과 대조하는 규칙을 두었다. 다만 OWL/RDF와 SHACL 기반의 구현은 본 연구에서 수행할 계획이며, 시제품은 평가 범위에 포함하지 않고 검토의견서의 품질도 아직 검증하지 않았다.')
+
+blank()
+p=P('',first=0,align=WD_ALIGN_PARAGRAPH.CENTER,sa=0,sb=2); p.paragraph_format.keep_with_next=True; p.paragraph_format.line_spacing=1.0
+p.add_run().add_picture(FIG+'fig_plan_proto.png',width=Cm(15.0))
+cap('<그림 4> 임시 시제품의 구조(왼쪽)와 실행 화면(오른쪽)',False)
+SRC('자료: 저자 개발 시제품의 운영 안내서와 실행 화면(가상 조건 질의), 2026.12')
+blank()
 
 H('6. 기대 결과','What are the expected outcomes of the research? (기대하는 결과)')
 P('연구의 산출물은 앱 3종의 통합 지식 문서(지식 사전), 설비·공간 관계를 담은 경량 온톨로지 스키마, 앱을 호출하는 AI 에이전트 프로토타입, 그리고 근거와 산식, 가정, 미확정 사항이 구분된 추적형 검토의견서 양식이다. 비교 평가에서는 앞의 가설대로 온톨로지를 결합한 조건에서 영향 경로의 추적과 근거 설명이 향상될 것으로 기대하며, 유의한 차이가 나타나지 않더라도 한계와 개선 방향의 근거로 분석한다.')
@@ -153,4 +182,19 @@ for ref in REFS:
     for k,part in enumerate(ref.split('*')):
         if part: r=p.add_run(part); r.font.size=Pt(8.5); r.font.italic=(k%2==1)
 P('※ 사례 앱은 Claude Code로 개발하였으며, 본 계획서의 초안 작성과 정리에 생성형 AI를 활용하였다.',8.5,first=0,sb=6,color='404040')
+from docx.opc.part import Part
+from docx.opc.packuri import PackURI
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
+from xml.sax.saxutils import escape
+W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+def _fn(i,txt):
+    return (f'<w:footnote w:id="{i}"><w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>'
+            f'<w:r><w:rPr><w:vertAlign w:val="superscript"/><w:sz w:val="16"/></w:rPr><w:footnoteRef/></w:r>'
+            f'<w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:t xml:space="preserve"> {escape(txt)}</w:t></w:r></w:p></w:footnote>')
+xml=(f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:footnotes {W}>'
+     '<w:footnote w:type="separator" w:id="-1"><w:p><w:r><w:separator/></w:r></w:p></w:footnote>'
+     '<w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>'
+     + ''.join(_fn(i+1,t) for i,t in enumerate(FNS)) + '</w:footnotes>')
+fpart=Part(PackURI('/word/footnotes.xml'),'application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml',xml.encode('utf-8'),d.part.package)
+d.part.relate_to(fpart,RT.FOOTNOTES)
 d.save('디자인컴퓨팅_연구계획서_2026160492_임상철.docx'); print('ok')
