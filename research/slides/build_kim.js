@@ -17,7 +17,7 @@ pres.defineSlideMaster({ title: 'CONTENT', background: { color: 'FFFFFF' }, obje
   { text: { text: '한양대학교 공학대학원 | 디자인 컴퓨팅', options: { x: 0.6, y: 7.05, w: 6, h: 0.3, fontSize: 10, color: '8C8C8C', margin: 0 } } }],
   slideNumber: { x: 12.2, y: 7.05, w: 0.5, h: 0.3, fontSize: 10, color: '8C8C8C', align: 'right' } });
 const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0 }, o));
-const SUB = {"연구 동기": "관련 이슈에 관심을 가진 동기", "분석틀과 예비 점검": "Nonaka & Takeuchi(1995) SECI 4단계", "연구 프레임워크: DSRM 6단계": "Peffers et al.(2007)", "데이터센터 공간구성과 앱의 위치": "스페이스 프로그램", "출발점: 개발한 검토 앱 3종": "연구 동기 · 선행 개발", "연구 문제": "What's the research problem to be addressed?", "연구의 필요성": "Why does it need addressing (significance)?", "연구 동향": "How are the current existing research?", "연구 방법": "How was the problem be addressed?", "프레임워크 개념": "How was the problem be addressed?", "비교 평가 설계와 가설": "How was the problem be addressed?", "예비 시제품: DC 통합검토 온톨로지": "예비 단계 · 평가 범위 제외", "기대 결과": "What are the expected outcomes of the research?", "연구의 기여": "What are the contributions to the area?"};
+const SUB = {"연구 동기": "관련 이슈에 관심을 가진 동기", "분석틀과 예비 점검": "Nonaka & Takeuchi(1995) SECI 4단계", "예비 시제품: 온톨로지에 적힌 지식": "평가 범위 제외", "연구 프레임워크: DSRM 6단계": "Peffers et al.(2007)", "데이터센터 공간구성과 앱의 위치": "스페이스 프로그램", "출발점: 개발한 검토 앱 3종": "연구 동기 · 선행 개발", "연구 문제": "What's the research problem to be addressed?", "연구의 필요성": "Why does it need addressing (significance)?", "연구 동향": "How are the current existing research?", "연구 방법": "How was the problem be addressed?", "프레임워크 개념": "How was the problem be addressed?", "비교 평가 설계와 가설": "How was the problem be addressed?", "예비 시제품: DC 통합검토 온톨로지": "예비 단계 · 평가 범위 제외", "기대 결과": "What are the expected outcomes of the research?", "연구의 기여": "What are the contributions to the area?"};
 const tw = (t, fs) => [...t].reduce((a, ch) => a + (/[\u3131-\uD79D]/.test(ch) ? 1.0 : (ch === ' ' ? 0.33 : 0.55)), 0) * fs / 72 * 1.02;
 const bubble = (s, x, y, w = 0.7, h = 0.5) => {
   s.addShape(pres.ShapeType.roundRect, { x, y, w, h, fill: { color: '8E8A84' }, rectRadius: 0.08 });
@@ -185,6 +185,17 @@ const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x,
   card(s, 0.6, 5.8, 12.1, 0.8, '임시 시제품(JSON 기반) · 도구 호출 동작까지 확인 · 평가 범위 제외 · OWL/RDF·SHACL 구현은 본 연구에서 수행', '', { fill: 'F7F7F7', hs: 14, hh: 0.5, hc: C.accent1 });
   src(s, '자료: 저자 개발 시제품의 운영 안내서와 실행 화면(가상 조건 질의), 2026.12', 6.68);
   T(s, [{ text: '시제품 주소: ', options: { color: C.accent4 } }, { text: 'dc-infra-ontolog.vercel.app', options: { hyperlink: { url: 'https://dc-infra-ontolog.vercel.app' }, color: '3A3836', underline: true } }], { x: 7.7, y: 6.68, w: 5.0, h: 0.28, fontSize: 11, align: 'right' }); }
+// 8-2 온톨로지 기록 예
+{ const s = content('예비 시제품: 온톨로지에 적힌 지식', '');
+  s.addShape(pres.ShapeType.rect, { x: 0.6, y: 1.5, w: 6.6, h: 4.15, fill: { color: 'FFFFFF' }, line: { color: 'D4D4D4', width: 0.75 } });
+  img(s, 'fig_onto_example_crop.png', 0.65, 1.55, 6.5, 4.05);
+  const r = [['종류(클래스)', '프로젝트, 시나리오, 발전기, 냉동기, 리스크, 공식, 기준값'], ['연결(관계)', '시나리오를 가진다, 설비를 가진다, ~에 영향을 준다'], ['한계 규칙(제약)', '단위용량 상한 같은 설계 원칙을 AI가 스스로 검사'], ['근거(출처)', '모든 항목에 출처 문서와 쪽수를 붙임']];
+  r.forEach((c, i) => { const y = 1.5 + i * 1.07;
+    s.addShape(pres.ShapeType.roundRect, { x: 7.45, y, w: 5.25, h: 0.95, fill: { color: C.background2 }, rectRadius: 0.06 });
+    T(s, [{ text: c[0], options: { bold: true, color: C.accent1, breakLine: true } }, { text: c[1], options: { color: C.text1 } }], { x: 7.6, y, w: 4.95, h: 0.95, fontSize: 13, valign: 'middle' }); });
+  card(s, 0.6, 5.85, 12.1, 0.6, '지식 반영: 후보 → 자동 검사 → 사람의 승인 → 반영  ·  숫자는 앱 계산 결과만 사용  ·  JSON 기반 임시 시제품(평가 범위 제외)', '', { fill: 'F7F7F7', hs: 13, hh: 0.36, hc: C.accent1 });
+  src(s, '자료: 저자 개발 시제품 운영 안내서의 온톨로지 기록 예(수치는 예시, 프로젝트명은 별칭), 2026.12', 6.55); }
+
 // 8 비교 평가
 { const s = content('비교 평가 설계와 가설', '평가는 실제 데이터센터 시나리오인 수전용량 증설과 냉각 방식 변경에서 세 조건을 비교합니다. 계산 엔진과 참고 자료 접근은 같게 해서 온톨로지의 효과만 분리합니다. 건축 실무자를 대상으로 하고, 네 가지 지표를 측정해 반복측정 분산분석으로 검증합니다. 가설은 세 가지입니다.');
   const c3 = [['A', '수작업 + 자료 검색'], ['B', 'LLM + 앱 연동\n(온톨로지 없음)'], ['C', 'LLM + 앱 + 온톨로지']];

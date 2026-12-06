@@ -151,8 +151,8 @@ P('온톨로지의 관계는 설계 지식의 표현이지 물리적 인과관�
 blank()
 p=P('',first=0,align=WD_ALIGN_PARAGRAPH.CENTER,sa=0,sb=2); p.paragraph_format.keep_with_next=True; p.paragraph_format.line_spacing=1.0
 p.add_run().add_picture(FIG+'fig_plan_proto.png',width=Cm(15.0))
-cap('<그림 4> 임시 시제품의 구조(왼쪽)와 실행 화면(오른쪽)',False)
-SRC('자료: 저자 개발 시제품의 운영 안내서와 실행 화면(가상 조건 질의), 2026.12')
+cap('<그림 4> 임시 시제품의 온톨로지 기록 예(왼쪽)와 실행 화면(오른쪽)',False)
+SRC('자료: 저자 개발 시제품의 운영 안내서(수치는 예시)와 실행 화면(가상 조건 질의), 2026.12')
 blank()
 
 H('6. 기대 결과','What are the expected outcomes of the research? (기대하는 결과)')
