@@ -29,7 +29,7 @@ TARGET = [('전력 이중화 검토', 'A'), ('데이터홀 단면 검토', 'B'),
           ('(a) 전력 이중화', 'A'), ('(b) 데이터홀 단면', 'B'), ('(c) 발전기실 급·배기', 'C'), ('임시 시제품', 'P')]
 n = 0
 for p in d.paragraphs:
-    if not p.text.startswith(('본 연구에서 다루는 앱', '<그림 1>', '현재 예비 개발')): continue
+    if not p.text.startswith(('본문에서 다루는', '<그림 1>', '현재 예비 개발')): continue
     for phrase, k in TARGET:
         for r in list(p._p.findall(qn('w:r'))):
             t = r.find(qn('w:t'))
