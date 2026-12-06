@@ -1,0 +1,63 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1640px;padding-right:54px !important;background:#fff;font-family:"Noto Sans CJK KR","Malgun Gothic",sans-serif;color:#222;padding:10px 14px;position:relative}
+.band{border:2px solid #555;border-radius:6px;margin-bottom:26px;position:relative;background:#fff}
+.hd{font-weight:700;font-size:19px;text-align:center;padding:5px 0;border-bottom:2px solid #555;border-radius:4px 4px 0 0}
+.hd small{font-weight:400;font-size:14px;color:#555;margin-left:8px}
+.b1 .hd{background:#E7E6E3}.b2 .hd{background:#F3D9BD}.b3 .hd{background:#D5E3F0}.b4 .hd{background:#E2EBD9}
+.row{display:flex;align-items:center;justify-content:center;gap:0;padding:10px 14px}
+.box{border:1.6px solid #333;border-radius:7px;padding:6px 10px;font-size:15px;text-align:center;background:#fff;line-height:1.3;position:relative}
+.ar{width:34px;height:2px;background:#333;position:relative;flex:none}
+.ar:after{content:"";position:absolute;right:-1px;top:-5px;border-left:9px solid #333;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;border-radius:4px;padding:1px 6px;margin-top:3px}
+.seci{background:#4F7A5A}.kt{background:#7A5A8C}.rq{background:#3A3836}.ex{background:#9A9A9A}
+.down{position:absolute;left:50%;bottom:-25px;width:2px;height:22px;background:#333}
+.down:after{content:"";position:absolute;left:-6px;bottom:-2px;border-top:9px solid #333;border-left:7px solid transparent;border-right:7px solid transparent}
+.grp{border:1.6px solid #333;border-radius:7px;padding:6px 8px;display:flex;gap:6px;align-items:center}
+.grp .t{font-size:13px;font-weight:700;margin-right:4px}
+.sb{border:1.3px solid #666;border-radius:5px;padding:3px 8px;font-size:13.5px;background:#fff}
+.legend{margin-top:10px;display:flex;justify-content:center;gap:4px;align-items:center;font-size:12.5px;border:1px solid #999;padding:4px 8px;background:#fff;border-radius:4px}
+.legend span{margin-right:8px}
+.loop{position:absolute;left:4px;width:2px;background:#8C8C8C}
+</style></head><body>
+
+<div class="band b1"><div class="hd">문제 식별과 목표 정의<small>DSRM 1–2</small></div>
+<div class="row">
+ <div class="box">초기 계획설계의<br>설비 검토 지연 → 설계 변경</div><div class="ar"></div>
+ <div class="box">검토 앱 3종 개발<br>(Claude Code, 회고적 사례)</div><div class="ar"></div>
+ <div class="box">SECI 4단계 예비 점검<br><span class="chip seci">SECI</span></div><div class="ar"></div>
+ <div class="box">연결화 공백<br>앱 사이 결합 없음</div><div class="ar"></div>
+ <div class="box">상황적·전략적 지식 공백<br><span class="chip kt">지식 4유형</span></div><div class="ar"></div>
+ <div class="box"><b>RQ1–RQ3</b><br>가설 H1–H3</div>
+</div><div class="down"></div></div>
+
+<div class="band b2"><div class="hd">설계·개발<small>DSRM 3</small></div>
+<div class="row">
+ <div class="box">1단계 지식 원본 정리·API화<br><span class="chip rq">RQ1</span></div><div class="ar"></div>
+ <div class="box">2단계 경량 온톨로지 구축<br><span class="chip rq">RQ1</span></div><div class="ar"></div>
+ <div class="box">3단계 AI 에이전트 구성<br><span class="chip rq">RQ2</span></div><div class="ar"></div>
+ <div class="grp"><span class="t">검토 프레임워크</span><span class="sb">계산: 검토 앱</span><span class="sb">관계: 온톨로지</span><span class="sb">설명: LLM</span><span class="sb">산출: 검토의견서</span></div>
+</div><div class="down"></div></div>
+
+<div class="band b3"><div class="hd">시연과 평가<small>DSRM 4–5</small></div>
+<div class="row">
+ <div class="box">시나리오 적용<br>수전용량 증설, 냉각 방식 변경</div><div class="ar"></div>
+ <div class="box">비교 평가<br>A 수작업 · B LLM+앱 · C LLM+앱+온톨로지<br><span class="chip rq">RQ3</span></div><div class="ar"></div>
+ <div class="grp"><span class="t">지표</span><span class="sb">항목 식별률</span><span class="sb">영향 경로 정확도</span><span class="sb">근거 적합성</span><span class="sb">소요 시간</span></div><div class="ar"></div>
+ <div class="box">SECI 재점검<br><span class="chip seci">SECI</span></div>
+</div><div class="down"></div></div>
+
+<div class="band b4" style="margin-bottom:0"><div class="hd">소통<small>DSRM 6</small></div>
+<div class="row" style="justify-content:center;gap:18px">
+ <div class="box">앱 배포와 의견 수집</div><div class="box">지식 원본의 조직 공유</div><div class="box">논문 발표</div>
+ <div class="box" style="border-style:dashed;color:#666">예비 시제품(도구 호출 확인) <span class="chip ex">제외</span></div>
+</div></div>
+<div class="legend"><b>범례</b>&nbsp; 띠 = DSRM 단계(Peffers et al., 2007) &nbsp;·&nbsp; <span class="chip seci">SECI</span>&nbsp;분석틀(Nonaka &amp; Takeuchi, 1995) &nbsp;·&nbsp; <span class="chip kt">지식 4유형</span>&nbsp;진단·제언(de Jong &amp; Ferguson-Hessler, 1996) &nbsp;·&nbsp; <span class="chip rq">RQ</span>&nbsp;연구 질문 &nbsp;·&nbsp; <span class="chip ex">제외</span>&nbsp;평가 범위 밖 &nbsp;·&nbsp; <span style="color:#8C5A2B">⟲</span> 평가 결과로 설계·개발 보완</div>
+<div id="fb" style="position:absolute;border:2px dashed #8C5A2B;border-left:none;border-radius:0 10px 10px 0;width:16px"></div>
+<div id="fbt" style="position:absolute;font-size:13px;color:#8C5A2B;writing-mode:vertical-rl;font-weight:700">반복 보완</div>
+<script>
+const b2=document.querySelector('.b2').getBoundingClientRect(), b3=document.querySelector('.b3').getBoundingClientRect();
+const fb=document.getElementById('fb'); const y1=b2.top+b2.height/2, y2=b3.top+b3.height/2;
+fb.style.left=(b2.right+2)+'px'; fb.style.top=y1+'px'; fb.style.height=(y2-y1)+'px';
+const t=document.getElementById('fbt'); t.style.left=(b2.right+20)+'px'; t.style.top=(y1+(y2-y1)/2-30)+'px';
+</script></body></html>

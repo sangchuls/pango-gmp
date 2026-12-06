@@ -138,28 +138,14 @@ const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x,
   s.addTable(rows, { x: 0.6, y: 1.55, w: 12.1, colW: [2.2, 2.9, 3.6, 3.4], fontSize: 13, color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.75, color: 'BFBFBF' }, rowH: 0.75 });
   T(s, [{ text: '연구 공백  ', options: { bold: true, color: C.accent1 } }, { text: '설비 용량 산정 → 공간 영향 검토를 잇고, 실무자가 만든 계산 도구를 온톨로지·에이전트로 통합하는 연구는 확인되지 않음' }], { x: 0.6, y: 5.6, w: 12.1, h: 0.7, fontSize: 17, color: C.text1 }); }
 
-// 5-1 DSRM 6단계 연구 프레임워크
+// 5-1 DSRM 6단계 연구 프레임워크 (연구 과정도)
 { const s = content('연구 프레임워크: DSRM 6단계', '');
-  const roles = [['절차', 'Peffers et al.(2007) DSRM', '연구 전체의 수행 단계'], ['분석틀', 'Nonaka & Takeuchi(1995) SECI', '앱 3종의 예비 점검'], ['진단·제언', 'de Jong & Ferguson-Hessler(1996)', '지식 4유형: 한계 진단, 통합 방향']];
+  img(s, 'fig_dsrm_process.png', 0.6, 1.45, 12.1, 4.5);
+  const roles = [['절차', 'DSRM (Peffers et al., 2007)'], ['분석틀', 'SECI 4단계 (Nonaka & Takeuchi, 1995)'], ['진단·제언', '지식 4유형 (de Jong & Ferguson-Hessler, 1996)']];
   roles.forEach((c, i) => { const x = 0.6 + i * 4.1;
-    s.addShape(pres.ShapeType.roundRect, { x, y: 1.5, w: 3.9, h: 0.8, fill: { color: C.accent5 }, rectRadius: 0.08 });
-    T(s, [{ text: c[0] + '  ', options: { bold: true, color: C.accent6 } }, { text: c[1], options: { bold: true, color: C.background1, breakLine: true } }, { text: c[2], options: { color: C.background1 } }], { x: x + 0.1, y: 1.5, w: 3.7, h: 0.8, fontSize: 11.5, align: 'center', valign: 'middle' }); });
-  const st = [['문제 식별·동기', '설계 변경 반복\n앱 3종 SECI 예비 점검\n→ 연결화 공백', 'SECI'],
-    ['해결 목표 정의', '지식 4유형으로 진단\n상황적·전략적 지식 공백\n→ RQ1~RQ3', '지식 4유형'],
-    ['설계·개발', '1단계 지식 원본·API\n2단계 경량 온톨로지\n3단계 AI 에이전트', 'RQ1 · RQ2'],
-    ['시연', '시나리오에 적용\n(예비 시제품은 도구 호출 확인만, 평가 제외)', '시제품'],
-    ['평가', '4단계 비교 평가\n조건 A·B·C\n개발 후 SECI 재점검', 'RQ3'],
-    ['소통', '앱 배포와 의견 수집\n논문 발표\n지식 원본의 조직 공유', '공유']];
-  st.forEach((c, i) => { const x = 0.6 + i * 2.05; const w = 1.85;
-    s.addShape(pres.ShapeType.roundRect, { x, y: 2.55, w, h: 3.0, fill: { color: i === 2 || i === 4 ? C.background2 : 'F7F7F7' }, rectRadius: 0.08 });
-    s.addShape(pres.ShapeType.ellipse, { x: x + w / 2 - 0.25, y: 2.65, w: 0.5, h: 0.5, fill: { color: C.accent3 } });
-    T(s, String(i + 1), { x: x + w / 2 - 0.25, y: 2.65, w: 0.5, h: 0.5, fontSize: 15, bold: true, color: C.background1, align: 'center', valign: 'middle' });
-    T(s, c[0], { x: x + 0.05, y: 3.2, w: w - 0.1, h: 0.4, fontSize: 14.5, bold: true, color: C.text1, align: 'center' });
-    T(s, c[1], { x: x + 0.1, y: 3.65, w: w - 0.2, h: 1.35, fontSize: 11, color: '555555', align: 'center', valign: 'top' });
-    tag(s, c[2], x + (w - 1.25) / 2, 5.08, 1.25);
-    if (i < 5) s.addShape(pres.ShapeType.rightArrow, { x: x + w + 0.01, y: 3.9, w: 0.18, h: 0.3, fill: { color: C.accent4 } }); });
-  card(s, 0.6, 5.75, 12.1, 0.65, '반복: 평가·소통 결과 → 목표 정의와 설계·개발로 되돌아가 보완 (예비 점검의 부분 충족 항목 = 설계 요구사항)', '', { fill: 'F7F7F7', hs: 13.5, hh: 0.42, hc: C.accent1 });
-  src(s, '자료: Peffers et al.(2007)의 DSRM 6단계를 참고하여 재구성', 6.5); }
+    s.addShape(pres.ShapeType.roundRect, { x, y: 6.0, w: 3.9, h: 0.45, fill: { color: C.accent5 }, rectRadius: 0.06 });
+    T(s, [{ text: c[0] + '  ', options: { bold: true, color: C.accent6 } }, { text: c[1], options: { color: C.background1 } }], { x: x + 0.05, y: 6.0, w: 3.8, h: 0.45, fontSize: 10, align: 'center', valign: 'middle' }); });
+  src(s, '연구 과정도 · 자료: Peffers et al.(2007)의 DSRM 6단계를 참고하여 재구성', 6.55); }
 
 // 6 연구 방법
 { const s = content('연구 방법', '설계과학연구 절차에 따라 네 단계로 진행합니다. 1단계는 앱 3종의 지식 원본을 정리하고 계산을 API로 만드는 것, 2단계는 경량 온톨로지 구축, 3단계는 AI 에이전트 구성, 4단계는 비교 평가입니다. RQ1은 1·2단계, RQ2는 3단계, RQ3은 4단계에서 다룹니다.');
