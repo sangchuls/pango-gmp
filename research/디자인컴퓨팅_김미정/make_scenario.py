@@ -275,4 +275,5 @@ TBL(['메모', '지적 사항', '계획서·발표 자료 반영', '상태'], [l
 d.add_heading('8. 원문 확인 목록', 1)
 TBL(['구분', '내용'], [list(r) for r in CHECK], [4.0, 13.0], 8.5)
 P('※ 본 시나리오의 정리와 초안 작성에 생성형 AI를 활용하였다. 발표 전 본인의 말로 다듬어 쓴다.', sz=8.5, c='404040')
+d.core_properties.author='임상철'; d.core_properties.last_modified_by='임상철'
 d.save('발표시나리오_디자인컴퓨팅_방법과분석틀.docx'); print('ok', tot)

@@ -198,4 +198,5 @@ xml=(f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:footnotes {W}>'
      + ''.join(_fn(i+1,t) for i,t in enumerate(FNS)) + '</w:footnotes>')
 fpart=Part(PackURI('/word/footnotes.xml'),'application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml',xml.encode('utf-8'),d.part.package)
 d.part.relate_to(fpart,RT.FOOTNOTES)
+cp=d.core_properties; cp.author='임상철'; cp.last_modified_by='임상철'; cp.title='온톨로지 기반 AI 에이전트를 활용한 데이터센터 초기 설계 검토 프레임워크 연구'; cp.subject='디자인 컴퓨팅 연구계획서'
 d.save('디자인컴퓨팅_연구계획서_2026160492_임상철.docx'); print('ok')
