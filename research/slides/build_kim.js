@@ -11,7 +11,7 @@ pres.title = '온톨로지 기반 AI 에이전트를 활용한 데이터센터 �
 const C = pres.SchemeColor;
 pres.defineSlideMaster({ title: 'COVER', background: { color: 'FFFFFF' }, objects: [] });
 pres.defineSlideMaster({ title: 'CONTENT', background: { color: 'FFFFFF' }, objects: [
-  { placeholder: { options: { name: 'title', type: 'title', x: 1.5, y: 0.4, w: 11.2, h: 0.75, fontSize: 30, bold: true, color: '222222', valign: 'middle', align: 'left', margin: 0 }, text: '' } },
+  { placeholder: { options: { name: 'title', type: 'title', x: 0.6, y: 0.4, w: 12.1, h: 0.75, fontSize: 30, bold: true, color: '222222', valign: 'middle', align: 'left', margin: 0 }, text: '' } },
   { line: { x: 0.6, y: 1.3, w: 12.1, h: 0, line: { color: 'D4D4D4', width: 1 } } },
   { text: { text: '한양대학교 공학대학원 | 디자인 컴퓨팅', options: { x: 0.6, y: 7.05, w: 6, h: 0.3, fontSize: 10, color: '8C8C8C', margin: 0 } } }],
   slideNumber: { x: 12.2, y: 7.05, w: 0.5, h: 0.3, fontSize: 10, color: '8C8C8C', align: 'right' } });
@@ -23,10 +23,9 @@ const bubble = (s, x, y, w = 0.7, h = 0.5) => {
   s.addShape(pres.ShapeType.rtTriangle, { x: x + 0.12, y: y + h - 0.02, w: 0.16, h: 0.14, fill: { color: '8E8A84' }, flipV: true });
   T(s, '•••', { x, y, w, h, fontSize: 13, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle' }); };
 const NOTES = (() => { try { return JSON.parse(require('fs').readFileSync(__dirname + '/kim_notes.json', 'utf8')); } catch (e) { return {}; } })();
-const LAB = (s, t) => T(s, t, { x: 7.2, y: 0.12, w: 5.5, h: 0.28, fontSize: 10, color: '8C8C8C', align: 'right' });
+const LAB = (s, t) => T(s, t, { x: 6.2, y: 0.1, w: 6.5, h: 0.3, fontSize: 11, bold: true, color: '222222', align: 'right' });
 const content = (title, lab, notes) => { notes = NOTES[title] || notes; const s = pres.addSlide({ masterName: 'CONTENT' }); s.addText(title, { placeholder: 'title' }); LAB(s, lab);
-  bubble(s, 0.6, 0.53);
-  const sub = SUB[title]; if (sub) T(s, sub, { x: 1.5 + Math.min(tw(title, 30), 9.5) + 0.2, y: 0.62, w: 12.7 - (1.7 + Math.min(tw(title, 30), 9.5)), h: 0.4, fontSize: 12, color: '8C8C8C', valign: 'bottom' });
+  const sub = SUB[title]; if (sub) T(s, sub, { x: 0.6 + Math.min(tw(title, 30), 10.4) + 0.2, y: 0.62, w: 12.7 - (0.8 + Math.min(tw(title, 30), 10.4)), h: 0.4, fontSize: 12, color: '8C8C8C', valign: 'bottom' });
   if (notes) s.addNotes(notes); return s; };
 const card = (s, x, y, w, h, head, body, o = {}) => {
   s.addShape(pres.ShapeType.roundRect, { x, y, w, h, fill: { color: o.fill || C.background2 }, rectRadius: 0.1 });
@@ -47,7 +46,6 @@ const TB = { color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.7
 
 // 1 표지
 { const s = pres.addSlide({ masterName: 'COVER' }); LAB(s, '제목');
-  bubble(s, 6.27, 0.9, 0.8, 0.58);
   T(s, '온톨로지 기반 AI 에이전트를 활용한', { x: 0.6, y: 1.75, w: 12.1, h: 0.9, fontSize: 40, bold: true, color: '9A968F', align: 'center', valign: 'middle' });
   T(s, '데이터센터 초기 설계 검토 프레임워크 연구', { x: 0.6, y: 2.6, w: 12.1, h: 0.9, fontSize: 40, bold: true, color: '222222', align: 'center', valign: 'middle' });
   T(s, '— 실무자가 개발한 Micro-App의 검증·통합과 종합 검토의견서 도출을 중심으로 —', { x: 0.6, y: 3.8, w: 12.1, h: 0.45, fontSize: 19, color: '333333', align: 'center' });
