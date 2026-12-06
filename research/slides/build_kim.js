@@ -145,7 +145,7 @@ const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x,
   roles.forEach((c, i) => { const x = 0.6 + i * 4.1;
     s.addShape(pres.ShapeType.roundRect, { x, y: 6.0, w: 3.9, h: 0.45, fill: { color: C.accent5 }, rectRadius: 0.06 });
     T(s, [{ text: c[0] + '  ', options: { bold: true, color: C.accent6 } }, { text: c[1], options: { color: C.background1 } }], { x: x + 0.05, y: 6.0, w: 3.8, h: 0.45, fontSize: 10, align: 'center', valign: 'middle' }); });
-  src(s, '연구 과정도 · 자료: Peffers et al.(2007)의 DSRM 6단계를 참고하여 재구성', 6.55); }
+  src(s, '<그림 3> 연구 과정 · 자료: Peffers et al.(2007)의 DSRM 6단계를 참고하여 재구성', 6.55); }
 
 // 6 연구 방법
 { const s = content('연구 방법', '설계과학연구 절차에 따라 네 단계로 진행합니다. 1단계는 앱 3종의 지식 원본을 정리하고 계산을 API로 만드는 것, 2단계는 경량 온톨로지 구축, 3단계는 AI 에이전트 구성, 4단계는 비교 평가입니다. RQ1은 1·2단계, RQ2는 3단계, RQ3은 4단계에서 다룹니다.');
@@ -168,7 +168,7 @@ const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x,
   r.forEach((c, i) => { const x = 0.6 + [0, 3.1, 6.2][i]; const w = i === 2 ? 5.9 : 2.85;
     s.addShape(pres.ShapeType.roundRect, { x, y: 5.5, w, h: 0.6, fill: { color: C.background2 }, rectRadius: 0.08 });
     T(s, [{ text: c[0] + '  ', options: { bold: true, color: C.accent1 } }, { text: c[1] }], { x: x + 0.15, y: 5.5, w: w - 0.3, h: 0.6, fontSize: 15, color: C.text1, valign: 'middle', align: 'center' }); });
-  src(s, '<그림 3> 온톨로지 기반 AI 에이전트 프레임워크의 개념 (자료: 저자 작성)  ·  근거 없이 단정한 답변은 오답으로 분류', 6.35); }
+  src(s, '온톨로지 기반 AI 에이전트 프레임워크의 개념 (자료: 저자 작성)  ·  근거 없이 단정한 답변은 오답으로 분류', 6.35); }
 
 
 // 8-1 예비 시제품
