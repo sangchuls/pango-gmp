@@ -33,7 +33,7 @@ const card = (s, x, y, w, h, head, body, o = {}) => {
   T(s, head, { x: x + 0.2, y: y + 0.12, w: w - 0.4, h: o.hh || 0.5, fontSize: o.hs || 18, bold: true, color: o.hc || C.text1, valign: 'middle', align: o.al || 'center' });
   if (body) T(s, body, { x: x + 0.2, y: y + (o.hh || 0.5) + 0.15, w: w - 0.4, h: h - (o.hh || 0.5) - 0.25, fontSize: o.bs || 15, color: o.bc || '555555', valign: 'top', align: o.al || 'center' });
 };
-const img = (s, f, x, y, w, h) => s.addImage({ path: FIG + f, x, y, w, h, sizing: { type: 'contain', w, h } });
+const img = (s, f, x, y, w, h, url) => s.addImage(Object.assign({ path: FIG + f, x, y, w, h, sizing: { type: 'contain', w, h } }, url ? { hyperlink: { url, tooltip: '배포된 앱 열기' } } : {}));
 const src = (s, t, y = 6.7) => T(s, t, { x: 0.6, y, w: 12.1, h: 0.28, fontSize: 11, color: C.accent4 });
 const bullets = (s, items, x, y, w, h, fs = 16) => s.addText(items.map((t, i) => ({ text: t, options: { bullet: { indent: 18 }, breakLine: i < items.length - 1, paraSpaceAfter: 8 } })), { x, y, w, h, fontSize: fs, color: C.text1, valign: 'top', margin: 0 });
 
@@ -71,7 +71,7 @@ const TB = { color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.7
   const A = [['fig_app1_b_diagram_crop.png', '(a) 전력 이중화 검토', '이중화·변압기 → 전기실(평면)', 'power-redundancy-calculator.vercel.app'], ['fig_caseB_crop.png', '(b) 데이터홀 단면 검토', '랙·냉각 장비 → 층고·건물 규모', 'datahall-section-check.vercel.app'], ['fig_caseC_crop.png', '(c) 발전기실 급·배기 검토', '급·배기 풍량 → 입면·층고', 'generator-calc.vercel.app']];
   A.forEach((c, i) => { const x = 0.6 + i * 4.1;
     s.addShape(pres.ShapeType.rect, { x, y: 1.5, w: 3.9, h: 3.1, fill: { color: 'F4F4F4' }, line: { color: 'D4D4D4', width: 0.75 } });
-    img(s, c[0], x + 0.05, 1.55, 3.8, 3.0);
+    img(s, c[0], x + 0.05, 1.55, 3.8, 3.0, 'https://' + c[3]);
     T(s, [LK(c[1], 'https://' + c[3])], { x, y: 4.7, w: 3.9, h: 0.4, fontSize: 16, bold: true, align: 'center' });
     T(s, c[2], { x, y: 5.08, w: 3.9, h: 0.32, fontSize: 13, color: C.accent4, align: 'center' });
     T(s, [{ text: c[3], options: { hyperlink: { url: 'https://' + c[3], tooltip: '배포된 앱 열기' }, color: '1F4E9E', underline: true } }], { x, y: 5.4, w: 3.9, h: 0.28, fontSize: 11, align: 'center' }); });
@@ -194,7 +194,7 @@ const TB = { color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.7
   v.forEach((c, i) => { const y = 1.5 + i * 0.58;
     s.addShape(pres.ShapeType.roundRect, { x: 0.6, y, w: 12.1, h: 0.5, fill: { color: C.background2 }, rectRadius: 0.06 });
     T(s, [{ text: c[0] + '   ', options: { bold: true, color: C.accent1 } }, { text: c[1] }], { x: 0.8, y, w: 11.7, h: 0.5, fontSize: 13.5, color: C.text1, valign: 'middle' }); });
-  img(s, 'fig_plan_proto.png', 0.6, 3.9, 8.2, 2.5);
+  img(s, 'fig_plan_proto.png', 0.6, 3.9, 8.2, 2.5, URL.p);
   T(s, [LK('예비 시제품', URL.p, { bold: true, breakLine: true }), { text: ' ', options: { breakLine: true } }, { text: '기존 검토 앱을 AI 에이전트와 연계하고, 수전용량 검토 지식을 JSON으로 구조화한 임시 시제품', options: { breakLine: true } }, { text: ' ', options: { breakLine: true } }, { text: '개별 앱의 호출 및 연계 가능성을 확인한 단계(평가 범위 제외). OWL/RDF 및 SHACL 기반 온톨로지 구현과 종합 검토의견서의 품질 검증은 본 연구에서 진행' }], { x: 9.0, y: 3.9, w: 3.7, h: 2.5, fontSize: 12, color: C.text1, valign: 'top' });
   src(s, '<그림 4> 임시 시제품의 온톨로지 기록 예(왼쪽)와 실행 화면(오른쪽) · 자료: 저자 개발 시제품 운영 안내서(수치는 예시)와 실행 화면(가상 조건 질의), 2026.12', 6.5);
   T(s, [{ text: 'dc-infra-ontolog.vercel.app', options: { hyperlink: { url: 'https://dc-infra-ontolog.vercel.app', tooltip: '시제품 열기' }, color: '1F4E9E', underline: true } }], { x: 9.0, y: 6.15, w: 3.7, h: 0.28, fontSize: 11 }); }
