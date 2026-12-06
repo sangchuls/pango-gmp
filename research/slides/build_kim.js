@@ -17,7 +17,7 @@ pres.defineSlideMaster({ title: 'CONTENT', background: { color: 'FFFFFF' }, obje
   { text: { text: '한양대학교 공학대학원 | 디자인 컴퓨팅', options: { x: 0.6, y: 7.05, w: 6, h: 0.3, fontSize: 10, color: '8C8C8C', margin: 0 } } }],
   slideNumber: { x: 12.2, y: 7.05, w: 0.5, h: 0.3, fontSize: 10, color: '8C8C8C', align: 'right' } });
 const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0 }, o));
-const SUB = {"연구 동기": "관련 이슈에 관심을 가진 동기", "분석틀과 예비 점검": "연구 문제의 도출 근거", "데이터센터 공간구성과 앱의 위치": "스페이스 프로그램", "출발점: 개발한 검토 앱 3종": "연구 동기 · 선행 개발", "연구 문제": "What's the research problem to be addressed?", "연구의 필요성": "Why does it need addressing (significance)?", "연구 동향": "How are the current existing research?", "연구 방법": "How was the problem be addressed?", "프레임워크 개념": "How was the problem be addressed?", "비교 평가 설계와 가설": "How was the problem be addressed?", "예비 시제품: DC 통합검토 온톨로지": "예비 단계 · 평가 범위 제외", "기대 결과": "What are the expected outcomes of the research?", "연구의 기여": "What are the contributions to the area?"};
+const SUB = {"연구 동기": "관련 이슈에 관심을 가진 동기", "분석틀과 예비 점검": "Nonaka & Takeuchi(1995) SECI 4단계", "연구 프레임워크: DSRM 6단계": "Peffers et al.(2007)", "데이터센터 공간구성과 앱의 위치": "스페이스 프로그램", "출발점: 개발한 검토 앱 3종": "연구 동기 · 선행 개발", "연구 문제": "What's the research problem to be addressed?", "연구의 필요성": "Why does it need addressing (significance)?", "연구 동향": "How are the current existing research?", "연구 방법": "How was the problem be addressed?", "프레임워크 개념": "How was the problem be addressed?", "비교 평가 설계와 가설": "How was the problem be addressed?", "예비 시제품: DC 통합검토 온톨로지": "예비 단계 · 평가 범위 제외", "기대 결과": "What are the expected outcomes of the research?", "연구의 기여": "What are the contributions to the area?"};
 const tw = (t, fs) => [...t].reduce((a, ch) => a + (/[\u3131-\uD79D]/.test(ch) ? 1.0 : (ch === ' ' ? 0.33 : 0.55)), 0) * fs / 72 * 1.02;
 const bubble = (s, x, y, w = 0.7, h = 0.5) => {
   s.addShape(pres.ShapeType.roundRect, { x, y, w, h, fill: { color: '8E8A84' }, rectRadius: 0.08 });
@@ -85,23 +85,23 @@ const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x,
     s.addShape(pres.ShapeType.roundRect, { x, y: 5.3, w: 3.9, h: 0.75, fill: { color: C.background2 }, rectRadius: 0.08 });
     T(s, [{ text: c[0], options: { bold: true, color: C.text1, breakLine: true, align: 'center' } }, { text: c[1], options: { color: '555555', align: 'center' } }], { x: x + 0.1, y: 5.3, w: 3.7, h: 0.75, fontSize: 13, align: 'center', valign: 'middle' }); });
   src(s, '자료: 이명진(2021)의 그림 1을 참고하여 재구성, 면적 비율은 김재성·이원재(2018)', 6.4); }
-// 3-1 분석틀과 예비 점검
-{ const s = content('분석틀과 예비 점검', '연구 문제는 직관이 아니라 분석틀로 점검해서 찾았습니다. 분석틀은 지식이 만들어져 쓰이기까지의 흐름, 즉 명시화, 구현, 검증, 공유·개선의 네 관점과 열두 요소로 구성했습니다. 명시화는 노나카와 다케우치의 표출화 개념과 이병수 외의 설계지식 재현 연구에서, 구현은 이병수 외의 지식기반 시스템 구현에서, 검증과 공유·개선은 Peffers의 설계과학연구 절차 중 평가와 소통 단계에서 가져왔습니다. 각 요소는 화면과 소스코드로 확인해 충족, 부분 충족, 미흡으로 판정했고, 적용되지 않는 요소는 해당 없음으로 빼고 셌습니다. 2026년 11월 버전 기준으로 미흡은 없었지만 네 항목이 부분 충족이었고, 무엇보다 앱 사이의 영향 관계는 개별 앱을 보는 이 분석틀로는 다룰 수 없었습니다. 이것이 연구 문제입니다.');
+// 3-1 분석틀과 예비 점검 (SECI)
+{ const s = content('분석틀과 예비 점검', '');
   const H = (t) => ({ text: t, options: { bold: true, fill: { color: 'D9D9D9' }, color: '222222', align: 'center' } });
-  const hdr = [H('분석 관점'), H('이론적 근거'), H('세부 요소'), H('예비 점검 결과')];
+  const hdr = [H('SECI 단계'), H('지식 변환'), H('세부 요소'), H('예비 점검 결과')];
   const rows = [
-    ['지식 명시화', 'Nonaka & Takeuchi(1995) 표출화, 이병수 외(2016)', '전문 검토 영역, 변수·단위 입력, 산식·규칙 근거, 근거·가정 표시', '검토 영역·변수·산식은 모두 충족, 근거·가정 표시는 A·B 부분 충족'],
-    ['도구 구현', '이병수 외(2016)', '구현 형태(기술 항목), 출력·공간 표현', '출력·공간 표현은 모두 충족'],
-    ['검증', 'Peffers et al.(2007) 평가 단계', '문서-코드 일치, 기준 사례 시험, 자체 점검', '문서-코드 일치는 모두 충족, 기준 사례 시험은 A·B 부분 충족(C 해당 없음), 자체 점검은 A·B 충족(C 해당 없음)'],
-    ['공유·개선', 'Peffers et al.(2007) 소통 단계, Nonaka & Takeuchi(1995)', '배포·접근, 의견 수집·처리, 지식 원본 관리', '배포·접근은 모두 충족, 의견 수집·처리는 모두 부분 충족, 지식 원본 관리는 A·B 부분 충족']].map((r, i) => r.map((c, k) => ({ text: c, options: { align: k === 0 ? 'center' : 'left' } })));
+    ['공동화', '암묵지 → 암묵지', '협력업체 협의, 실무 경험(기술 항목)', '앱 3종 모두 협의와 실무 경험에서 출발(판정 제외)'],
+    ['표출화', '암묵지 → 형식지', '전문 검토 영역, 변수·단위 입력, 산식·규칙 근거, 근거·가정 표시, 출력·공간 표현', '근거·가정 표시는 A·B 부분 충족, 나머지는 모두 충족'],
+    ['연결화', '형식지 → 형식지', '문서-코드 일치, 기준 사례 시험, 자체 점검, 지식 원본 관리', '기준 사례 시험·지식 원본 관리는 A·B 부분 충족(C는 시험·점검 해당 없음), 앱 사이의 결합은 없음'],
+    ['내면화', '형식지 → 암묵지', '배포·접근, 의견 수집·처리', '배포·접근은 모두 충족, 의견 수집·처리는 모두 부분 충족']].map((r) => r.map((c, k) => ({ text: c, options: { align: k < 2 ? 'center' : 'left', bold: k === 0 } })));
   rows.unshift(hdr);
-  s.addTable(rows, { x: 0.6, y: 1.5, w: 12.1, colW: [1.6, 2.9, 3.5, 4.1], fontSize: 12, color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.75, color: 'BFBFBF' }, rowH: [0.4, 0.72, 0.5, 0.72, 0.72] });
+  s.addTable(rows, { x: 0.6, y: 1.5, w: 12.1, colW: [1.4, 2.0, 4.3, 4.4], fontSize: 12, color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.75, color: 'BFBFBF' }, rowH: [0.4, 0.55, 0.72, 0.72, 0.55] });
   const j = [['판정', '● 충족 · ◐ 부분 충족 · ○ 미흡 · 해당 없음(집계 제외)'], ['판정 빈도(●/◐/○)', 'A 7/4/0 · B 7/4/0 · C 8/1/0']];
   j.forEach((c, i) => { const x = 0.6 + i * 6.15;
-    s.addShape(pres.ShapeType.roundRect, { x, y: 4.75, w: 5.95, h: 0.55, fill: { color: C.background2 }, rectRadius: 0.08 });
-    T(s, [{ text: c[0] + '  ', options: { bold: true, color: C.accent1 } }, { text: c[1] }], { x: x + 0.15, y: 4.75, w: 5.65, h: 0.55, fontSize: 13.5, color: C.text1, valign: 'middle', align: 'center' }); });
-  card(s, 0.6, 5.45, 12.1, 0.95, '발견: 앱 사이의 영향 관계(상황적 지식)는 개별 앱 분석틀로 다룰 수 없음 → 연구 문제', '', { fill: 'F7F7F7', hs: 16, hh: 0.7, hc: C.accent1 });
-  src(s, '자료: Nonaka & Takeuchi(1995), 이병수 외(2016), Peffers et al.(2007)를 참고하여 재구성 · 2026.11 버전 기준 · 판정 신뢰도는 Cohen(1960) kappa로 확인 예정', 6.5); }
+    s.addShape(pres.ShapeType.roundRect, { x, y: 4.65, w: 5.95, h: 0.55, fill: { color: C.background2 }, rectRadius: 0.08 });
+    T(s, [{ text: c[0] + '  ', options: { bold: true, color: C.accent1 } }, { text: c[1] }], { x: x + 0.15, y: 4.65, w: 5.65, h: 0.55, fontSize: 13.5, color: C.text1, valign: 'middle', align: 'center' }); });
+  card(s, 0.6, 5.35, 12.1, 0.95, '발견: 연결화가 각 앱 안에서만 이루어지고, 앱 사이의 지식은 결합되지 않음 → 연구 문제', '', { fill: 'F7F7F7', hs: 16, hh: 0.7, hc: C.accent1 });
+  src(s, '자료: Nonaka & Takeuchi(1995)의 SECI 모형을 참고하여 재구성 · 2026.11 버전 기준 · 공동화와 구현 형태(기술 항목), 해당 없음은 집계 제외', 6.45); }
 
 // 3 연구 문제
 { const s = content('연구 문제', '설계 지식은 선언적, 절차적, 상황적, 전략적 지식으로 구분됩니다. 제가 만든 앱은 입력값과 기준, 산식과 계산 순서는 명시화했지만, 조건과 연결 관계, 검토 순서와 판단은 앱 사이에서 연결되지 않습니다. 이를 세 가지 연구 질문으로 다룹니다.');
@@ -138,9 +138,32 @@ const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x,
   s.addTable(rows, { x: 0.6, y: 1.55, w: 12.1, colW: [2.2, 2.9, 3.6, 3.4], fontSize: 13, color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.75, color: 'BFBFBF' }, rowH: 0.75 });
   T(s, [{ text: '연구 공백  ', options: { bold: true, color: C.accent1 } }, { text: '설비 용량 산정 → 공간 영향 검토를 잇고, 실무자가 만든 계산 도구를 온톨로지·에이전트로 통합하는 연구는 확인되지 않음' }], { x: 0.6, y: 5.6, w: 12.1, h: 0.7, fontSize: 17, color: C.text1 }); }
 
+// 5-1 DSRM 6단계 연구 프레임워크
+{ const s = content('연구 프레임워크: DSRM 6단계', '');
+  const roles = [['절차', 'Peffers et al.(2007) DSRM', '연구 전체의 수행 단계'], ['분석틀', 'Nonaka & Takeuchi(1995) SECI', '앱 3종의 예비 점검'], ['진단·제언', 'de Jong & Ferguson-Hessler(1996)', '지식 4유형: 한계 진단, 통합 방향']];
+  roles.forEach((c, i) => { const x = 0.6 + i * 4.1;
+    s.addShape(pres.ShapeType.roundRect, { x, y: 1.5, w: 3.9, h: 0.8, fill: { color: C.accent5 }, rectRadius: 0.08 });
+    T(s, [{ text: c[0] + '  ', options: { bold: true, color: C.accent6 } }, { text: c[1], options: { bold: true, color: C.background1, breakLine: true } }, { text: c[2], options: { color: C.background1 } }], { x: x + 0.1, y: 1.5, w: 3.7, h: 0.8, fontSize: 11.5, align: 'center', valign: 'middle' }); });
+  const st = [['문제 식별·동기', '설계 변경 반복\n앱 3종 SECI 예비 점검\n→ 연결화 공백', 'SECI'],
+    ['해결 목표 정의', '지식 4유형으로 진단\n상황적·전략적 지식 공백\n→ RQ1~RQ3', '지식 4유형'],
+    ['설계·개발', '1단계 지식 원본·API\n2단계 경량 온톨로지\n3단계 AI 에이전트', 'RQ1 · RQ2'],
+    ['시연', '시나리오에 적용\n(예비 시제품은 도구 호출 확인만, 평가 제외)', '시제품'],
+    ['평가', '4단계 비교 평가\n조건 A·B·C\n개발 후 SECI 재점검', 'RQ3'],
+    ['소통', '앱 배포와 의견 수집\n논문 발표\n지식 원본의 조직 공유', '공유']];
+  st.forEach((c, i) => { const x = 0.6 + i * 2.05; const w = 1.85;
+    s.addShape(pres.ShapeType.roundRect, { x, y: 2.55, w, h: 3.0, fill: { color: i === 2 || i === 4 ? C.background2 : 'F7F7F7' }, rectRadius: 0.08 });
+    s.addShape(pres.ShapeType.ellipse, { x: x + w / 2 - 0.25, y: 2.65, w: 0.5, h: 0.5, fill: { color: C.accent3 } });
+    T(s, String(i + 1), { x: x + w / 2 - 0.25, y: 2.65, w: 0.5, h: 0.5, fontSize: 15, bold: true, color: C.background1, align: 'center', valign: 'middle' });
+    T(s, c[0], { x: x + 0.05, y: 3.2, w: w - 0.1, h: 0.4, fontSize: 14.5, bold: true, color: C.text1, align: 'center' });
+    T(s, c[1], { x: x + 0.1, y: 3.65, w: w - 0.2, h: 1.35, fontSize: 11, color: '555555', align: 'center', valign: 'top' });
+    tag(s, c[2], x + (w - 1.25) / 2, 5.08, 1.25);
+    if (i < 5) s.addShape(pres.ShapeType.rightArrow, { x: x + w + 0.01, y: 3.9, w: 0.18, h: 0.3, fill: { color: C.accent4 } }); });
+  card(s, 0.6, 5.75, 12.1, 0.65, '반복: 평가·소통 결과 → 목표 정의와 설계·개발로 되돌아가 보완 (예비 점검의 부분 충족 항목 = 설계 요구사항)', '', { fill: 'F7F7F7', hs: 13.5, hh: 0.42, hc: C.accent1 });
+  src(s, '자료: Peffers et al.(2007)의 DSRM 6단계를 참고하여 재구성', 6.5); }
+
 // 6 연구 방법
 { const s = content('연구 방법', '설계과학연구 절차에 따라 네 단계로 진행합니다. 1단계는 앱 3종의 지식 원본을 정리하고 계산을 API로 만드는 것, 2단계는 경량 온톨로지 구축, 3단계는 AI 에이전트 구성, 4단계는 비교 평가입니다. RQ1은 1·2단계, RQ2는 3단계, RQ3은 4단계에서 다룹니다.');
-  T(s, '설계과학연구(Peffers et al., 2007)의 절차: 산출물을 설계·개발하고 평가', { x: 0.6, y: 1.45, w: 12.1, h: 0.4, fontSize: 15, color: C.accent4 });
+  T(s, 'DSRM의 설계·개발(1~3단계)과 평가(4단계)를 구체화', { x: 0.6, y: 1.45, w: 12.1, h: 0.4, fontSize: 15, color: C.accent4 });
   const st = [['1단계\n앱 통합과 지식 원본 정리', '입력값·산식·기준값·출처를 지식 문서로 단일화, 계산 함수 API화, 근거 수준(확인·가정) 기록', 'RQ1'],
     ['2단계\n경량 온톨로지 구축', '가정·시스템·계산 결과·공간·제약·근거·결정 개념 정의, LLM 후보 생성 → 연구자·전문가 승인, SPARQL·SHACL로 검증', 'RQ1'],
     ['3단계\nAI 에이전트 구성', '입력 누락 확인, 앱을 도구로 호출, 계산은 앱·관계는 온톨로지·설명은 LLM, 검토의견서 산출', 'RQ2'],
@@ -208,7 +231,6 @@ const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x,
 'Bragança, L., Vieira, S. M., & Andrade, J. B. (2014). Early stage design decisions: The way to achieve sustainable buildings at lower costs. The Scientific World Journal, 2014, Article 365364. https://doi.org/10.1155/2014/365364',
 'Cai, S., & Gou, Z. (2026). Towards energy-efficient data centers: A comprehensive review of passive and active cooling strategies. Energy and Built Environment, 7, 206–226. https://doi.org/10.1016/j.enbenv.2024.08.009',
 'Chen, N., Lin, X., Jiang, H., & An, Y. (2024). Automated building information modeling compliance check through a large language model combined with deep learning and ontology. Buildings, 14(7), Article 1983. https://doi.org/10.3390/buildings14071983',
-'Cohen, J. (1960). A coefficient of agreement for nominal scales. Educational and Psychological Measurement, 20(1), 37–46.',
 'de Jong, T., & Ferguson-Hessler, M. G. M. (1996). Types and qualities of knowledge. Educational Psychologist, 31(2), 105–113.',
 'Dong, Y., Zhan, Z., Hu, Y., Doe, D. M., & Han, Z. (2025). AI BIM coordinator for non-expert interaction in building design using LLM-driven multi-agent systems. Automation in Construction, 180, Article 106563. https://doi.org/10.1016/j.autcon.2025.106563',
 'International Energy Agency. (2025). Energy and AI. https://www.iea.org/reports/energy-and-ai',
