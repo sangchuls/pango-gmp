@@ -61,6 +61,11 @@ const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x,
     T(s, b[0], { x: x + 0.15, y: 1.75, w: 2.45, h: 2.4, fontSize: 16, bold: true, color: C.background1, align: 'center', valign: 'middle' });
     if (i < 3) s.addShape(pres.ShapeType.rightArrow, { x: x + 2.77, y: 2.75, w: 0.3, h: 0.4, fill: { color: C.accent4 } }); });
   T(s, '→  개별 앱의 지식을 연결하고, 종합 검토의견까지 도출하는 방법이 필요', { x: 0.6, y: 4.6, w: 12.1, h: 0.55, fontSize: 22, bold: true, color: C.accent1, align: 'center' });
+  const nar = [['지금', '도메인 지식으로 검토 앱 개발'], ['앞으로', '온톨로지·AI 에이전트로 통합·확장'], ['검증', 'DSRM · SECI · 지식 4유형']];
+  nar.forEach((c, i) => { const x = 0.6 + i * 4.1;
+    s.addShape(pres.ShapeType.roundRect, { x, y: 6.0, w: 3.9, h: 0.6, fill: { color: i === 2 ? C.accent3 : C.background2 }, rectRadius: 0.08 });
+    T(s, [{ text: c[0] + '  ', options: { bold: true, color: i === 2 ? C.accent6 : C.accent1 } }, { text: c[1], options: { bold: true, color: i === 2 ? C.background1 : C.text1 } }], { x: x + 0.1, y: 6.0, w: 3.7, h: 0.6, fontSize: 13, align: 'center', valign: 'middle' });
+    if (i < 2) s.addShape(pres.ShapeType.rightArrow, { x: x + 3.92, y: 6.18, w: 0.16, h: 0.24, fill: { color: C.accent4 } }); });
   T(s, '계산은 빨라졌지만, 수전용량이나 냉각 방식이 바뀔 때 어떤 순서로 무엇을 다시 검토할지는 앱이 알려 주지 않는다', { x: 0.6, y: 5.35, w: 12.1, h: 0.45, fontSize: 15, color: C.accent4, align: 'center' }); }
 
 
