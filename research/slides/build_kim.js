@@ -41,6 +41,8 @@ const L1 = '1. 연구 동기  |  관련 이슈에 관심을 가진 동기', L2 =
 const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x, y, w, h: 0.34, fill: { color: C.accent3 }, rectRadius: 0.06 });
   T(s, t, { x, y, w, h: 0.34, fontSize: 12, bold: true, color: C.background1, align: 'center', valign: 'middle' }); };
 const H = (t) => ({ text: t, options: { bold: true, fill: { color: 'D9D9D9' }, color: '222222', align: 'center' } });
+const URL = { a: 'https://power-redundancy-calculator.vercel.app', b: 'https://datahall-section-check.vercel.app', c: 'https://generator-calc.vercel.app', p: 'https://dc-infra-ontolog.vercel.app' };
+const LK = (t, u, o = {}) => ({ text: t, options: Object.assign({ hyperlink: { url: u, tooltip: '배포된 앱 열기' }, color: '1F4E9E', underline: true }, o) });
 const TB = { color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.75, color: 'BFBFBF' } };
 
 // 1 표지
@@ -70,9 +72,9 @@ const TB = { color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.7
   A.forEach((c, i) => { const x = 0.6 + i * 4.1;
     s.addShape(pres.ShapeType.rect, { x, y: 1.5, w: 3.9, h: 3.1, fill: { color: 'F4F4F4' }, line: { color: 'D4D4D4', width: 0.75 } });
     img(s, c[0], x + 0.05, 1.55, 3.8, 3.0);
-    T(s, c[1], { x, y: 4.7, w: 3.9, h: 0.4, fontSize: 16, bold: true, color: C.text1, align: 'center' });
+    T(s, [LK(c[1], 'https://' + c[3])], { x, y: 4.7, w: 3.9, h: 0.4, fontSize: 16, bold: true, align: 'center' });
     T(s, c[2], { x, y: 5.08, w: 3.9, h: 0.32, fontSize: 13, color: C.accent4, align: 'center' });
-    T(s, [{ text: c[3], options: { hyperlink: { url: 'https://' + c[3] }, color: '3A3836', underline: true } }], { x, y: 5.4, w: 3.9, h: 0.28, fontSize: 11, align: 'center' }); });
+    T(s, [{ text: c[3], options: { hyperlink: { url: 'https://' + c[3], tooltip: '배포된 앱 열기' }, color: '1F4E9E', underline: true } }], { x, y: 5.4, w: 3.9, h: 0.28, fontSize: 11, align: 'center' }); });
   T(s, '현재 실무에 시범 적용 중 · 초기 기획설계 시 공간·규모 검토에 필요한 전문 분야 항목을 대상으로 함', { x: 0.6, y: 5.85, w: 12.1, h: 0.4, fontSize: 14, color: C.text1, align: 'center' });
   src(s, '<그림 1> 개발한 검토 앱 3종의 실행 화면 · 자료: 개발 앱 실행 화면, 2026.11 (시범 적용 단계)'); }
 
@@ -118,7 +120,7 @@ const TB = { color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.7
   const r = [['(a) 전력 이중화', '서포팅 인프라 · 전기실 평면'], ['(b) 데이터홀 단면', '볼륨(층고) · 건물 규모'], ['(c) 발전기실 급·배기', '서포팅 인프라 · 입면과 층고']];
   r.forEach((c, i) => { const x = 0.6 + i * 4.1;
     s.addShape(pres.ShapeType.roundRect, { x, y: 5.3, w: 3.9, h: 0.75, fill: { color: C.background2 }, rectRadius: 0.08 });
-    T(s, [{ text: c[0], options: { bold: true, color: C.text1, breakLine: true, align: 'center' } }, { text: c[1], options: { color: '555555', align: 'center' } }], { x: x + 0.1, y: 5.3, w: 3.7, h: 0.75, fontSize: 13, align: 'center', valign: 'middle' }); });
+    T(s, [LK(c[0], [URL.a, URL.b, URL.c][i], { bold: true, breakLine: true, align: 'center' }), { text: c[1], options: { color: '555555', align: 'center' } }], { x: x + 0.1, y: 5.3, w: 3.7, h: 0.75, fontSize: 13, align: 'center', valign: 'middle' }); });
   src(s, '<그림 2> 데이터센터의 공간구성과 앱 3종의 검토 위치 · 자료: 이명진(2021)의 그림 1을 참고하여 재구성, 면적 비율은 김재성·이원재(2018)', 6.4); }
 
 // 8 연구 동향 <표 2>
@@ -162,7 +164,8 @@ const TB = { color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.7
   bx.forEach((c, i) => { const x = 0.6 + i * 3.1;
     s.addShape(pres.ShapeType.roundRect, { x, y: 1.55, w: 2.75, h: 2.35, fill: { color: c[2] }, line: { color: '555555', width: 1.25 }, rectRadius: 0.08 });
     T(s, c[0], { x: x + 0.12, y: 1.65, w: 2.5, h: 0.45, fontSize: 14, bold: true, color: C.text1 });
-    T(s, c[1], { x: x + 0.12, y: 2.15, w: 2.5, h: 1.6, fontSize: 12.5, color: '444444', valign: 'top' });
+    const body = i === 2 ? [LK('(a) 전력 이중화 검토', URL.a, { breakLine: true }), LK('(b) 데이터홀 단면 검토', URL.b, { breakLine: true }), LK('(c) 발전기실 급·배기 검토', URL.c)] : c[1];
+    T(s, body, { x: x + 0.12, y: 2.15, w: 2.5, h: 1.6, fontSize: 12.5, color: '444444', valign: 'top' });
     if (c[3]) tag(s, c[3], x + 2.75 - (c[3].length > 3 ? 1.15 : 0.75), 1.2, c[3].length > 3 ? 1.1 : 0.7);
     if (i < 3) T(s, i === 1 ? '⇄' : '→', { x: x + 2.75, y: 2.5, w: 0.35, h: 0.45, fontSize: 20, color: '333333', align: 'center' }); });
   s.addShape(pres.ShapeType.roundRect, { x: 0.6, y: 4.05, w: 12.1, h: 0.6, fill: { color: 'F0FDF4' }, line: { color: '16A34A', width: 1.25, dashType: 'dash' }, rectRadius: 0.06 });
@@ -192,9 +195,9 @@ const TB = { color: '333333', valign: 'middle', border: { type: 'solid', pt: 0.7
     s.addShape(pres.ShapeType.roundRect, { x: 0.6, y, w: 12.1, h: 0.5, fill: { color: C.background2 }, rectRadius: 0.06 });
     T(s, [{ text: c[0] + '   ', options: { bold: true, color: C.accent1 } }, { text: c[1] }], { x: 0.8, y, w: 11.7, h: 0.5, fontSize: 13.5, color: C.text1, valign: 'middle' }); });
   img(s, 'fig_plan_proto.png', 0.6, 3.9, 8.2, 2.5);
-  T(s, [{ text: '예비 시제품', options: { bold: true, color: C.accent1, breakLine: true } }, { text: ' ', options: { breakLine: true } }, { text: '기존 검토 앱을 AI 에이전트와 연계하고, 수전용량 검토 지식을 JSON으로 구조화한 임시 시제품', options: { breakLine: true } }, { text: ' ', options: { breakLine: true } }, { text: '앱 호출·연계 가능성만 확인(평가 범위 제외). OWL/RDF·SHACL 구현과 검토의견서 품질 검증은 본 연구에서 수행' }], { x: 9.0, y: 3.9, w: 3.7, h: 2.5, fontSize: 12, color: C.text1, valign: 'top' });
+  T(s, [LK('예비 시제품', URL.p, { bold: true, breakLine: true }), { text: ' ', options: { breakLine: true } }, { text: '기존 검토 앱을 AI 에이전트와 연계하고, 수전용량 검토 지식을 JSON으로 구조화한 임시 시제품', options: { breakLine: true } }, { text: ' ', options: { breakLine: true } }, { text: '앱 호출·연계 가능성만 확인(평가 범위 제외). OWL/RDF·SHACL 구현과 검토의견서 품질 검증은 본 연구에서 수행' }], { x: 9.0, y: 3.9, w: 3.7, h: 2.5, fontSize: 12, color: C.text1, valign: 'top' });
   src(s, '<그림 4> 임시 시제품의 온톨로지 기록 예(왼쪽)와 실행 화면(오른쪽) · 자료: 저자 개발 시제품 운영 안내서(수치는 예시)와 실행 화면(가상 조건 질의), 2026.12', 6.5);
-  T(s, [{ text: 'dc-infra-ontolog.vercel.app', options: { hyperlink: { url: 'https://dc-infra-ontolog.vercel.app' }, color: '3A3836', underline: true } }], { x: 9.0, y: 6.15, w: 3.7, h: 0.28, fontSize: 11 }); }
+  T(s, [{ text: 'dc-infra-ontolog.vercel.app', options: { hyperlink: { url: 'https://dc-infra-ontolog.vercel.app', tooltip: '시제품 열기' }, color: '1F4E9E', underline: true } }], { x: 9.0, y: 6.15, w: 3.7, h: 0.28, fontSize: 11 }); }
 
 // 14 기대 결과
 { const s = content('기대 결과', L6);
