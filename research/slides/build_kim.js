@@ -61,7 +61,7 @@ const tag = (s, t, x, y, w = 0.9) => { s.addShape(pres.ShapeType.roundRect, { x,
     T(s, b[0], { x: x + 0.15, y: 1.75, w: 2.45, h: 2.4, fontSize: 16, bold: true, color: C.background1, align: 'center', valign: 'middle' });
     if (i < 3) s.addShape(pres.ShapeType.rightArrow, { x: x + 2.77, y: 2.75, w: 0.3, h: 0.4, fill: { color: C.accent4 } }); });
   T(s, '→  개별 앱의 지식을 연결하고, 종합 검토의견까지 도출하는 방법이 필요', { x: 0.6, y: 4.6, w: 12.1, h: 0.55, fontSize: 22, bold: true, color: C.accent1, align: 'center' });
-  const nar = [['문제', '설비 검토 지연 → 설계 변경'], ['대안', '도메인 지식으로 검토 앱 개발'], ['확장', '온톨로지·AI 에이전트로 통합'], ['검증', 'DSRM · SECI · 지식 4유형']];
+  const nar = [['문제', '설비 검토 지연 → 설계 변경'], ['해결', '도메인 지식 + AI 바이브 코딩 앱'], ['보완', '지식 이론으로 학술적 보완'], ['목표', '앱의 진화와 통합 지능']];
   nar.forEach((c, i) => { const x = 0.6 + i * 3.1; const last = i === 3;
     s.addShape(pres.ShapeType.roundRect, { x, y: 6.0, w: 2.85, h: 0.6, fill: { color: last ? C.accent3 : C.background2 }, rectRadius: 0.08 });
     T(s, [{ text: c[0] + '  ', options: { bold: true, color: last ? C.accent6 : C.accent1 } }, { text: c[1], options: { bold: true, color: last ? C.background1 : C.text1 } }], { x: x + 0.05, y: 6.0, w: 2.75, h: 0.6, fontSize: 11.5, align: 'center', valign: 'middle' });
