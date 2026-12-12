@@ -329,19 +329,22 @@ seq.append(P[224]._p)
 # ---------- 6b) AI 의심 구간 문단을 저자 문체로 교체 (rewrite_map.py)
 import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rewrite_map import RW
-hits = {k: 0 for k in RW}; new_seq = []
-for el in seq:
-    if el.tag == qn('w:p'):
-        q = Paragraph(el, BODY._parent); t = q.text.strip()
-        ks = [k for k in RW if t.startswith(k)]
-        if ks and q.style.name not in ('Heading 1', 'Heading 2'):
-            assert len(ks) == 1, ks
-            hits[ks[0]] += 1
-            for txt in RW[ks[0]]: new_seq.append(clone(q, txt)._p)
-            continue
-    new_seq.append(el)
-assert all(v == 1 for v in hits.values()), {k: v for k, v in hits.items() if v != 1}
-seq = new_seq
+from rewrite_map2 import RW2
+def apply_rw(seq, RW):
+    hits = {k: 0 for k in RW}; new_seq = []
+    for el in seq:
+        if el.tag == qn('w:p'):
+            q = Paragraph(el, BODY._parent); t = q.text.strip()
+            ks = [k for k in RW if t.startswith(k)]
+            if ks and q.style.name not in ('Heading 1', 'Heading 2'):
+                assert len(ks) == 1, ks
+                hits[ks[0]] += 1
+                for txt in RW[ks[0]]: new_seq.append(clone(q, txt)._p)
+                continue
+        new_seq.append(el)
+    assert all(v == 1 for v in hits.values()), {k: v for k, v in hits.items() if v != 1}
+    return new_seq
+seq = apply_rw(apply_rw(seq, RW), RW2)
 
 # ---------- 7) 차례 (정적 텍스트, 쪽 번호는 pagemap 결과)
 def norm(s): return re.sub(r'\s+', '', s)
