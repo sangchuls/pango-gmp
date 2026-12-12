@@ -149,7 +149,7 @@ set_text(P[2], '— 실무자가 개발한 Micro-App의 검증·통합과\n종�
 P[3].runs[0].text = 'A Framework for Early-Stage Data Center Design Review Using an Ontology-Based AI Agent:\n'
 P[3].runs[1].text = 'Verifying and Integrating Practitioner-Developed Micro-Apps to Derive Comprehensive Review Reports'
 set_text(P[4], '담당교수  황희준')
-set_text(P[5], '이 연구계획서를 연구 proposal 기말 과제로 제출합니다.')
+set_text(P[5], '이 연구계획서를 공간형태론 기말 과제(연구 proposal)로 제출합니다.')
 set_text(P[6], '2026년 12월')
 hp = d.sections[2].header.paragraphs[0]; set_text(hp, '온톨로지 기반 AI 에이전트를 활용한 데이터센터 초기 설계 검토 프레임워크 연구')
 
