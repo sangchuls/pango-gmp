@@ -1,0 +1,51 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{background:#fff;font-family:"Noto Sans CJK KR","Malgun Gothic",sans-serif;color:#222}
+.wrap{width:1500px;padding:14px;display:flex;gap:26px;align-items:stretch}
+.col{flex:1;display:flex;flex-direction:column;gap:10px}
+h3{font-size:19px;text-align:center;padding:6px;background:#E7E6E3;border:2px solid #555;border-radius:6px}
+.in{border:1.6px solid #333;border-radius:7px;padding:8px 12px;font-size:15px;text-align:center;background:#fff}
+.layer{border:2px solid #333;border-radius:8px;padding:9px 12px;font-size:15px;line-height:1.45}
+.layer b{font-size:16.5px}
+.l1{background:#EEF3FA;border-color:#2F5D9E}.l2{background:#F0FDF4;border-color:#16A34A;border-style:dashed}.l3{background:#FFF7ED;border-color:#B45309}
+.sm{font-size:13px;color:#555}
+.ar{text-align:center;font-size:20px;line-height:1;color:#333}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border:1.4px solid #666;padding:8px 8px;text-align:center}
+th{background:#E7E6E3}
+td.l{text-align:left}
+.y{color:#2F5D9E;font-size:20px}
+.n{color:#aaa}
+.gate{border:1.6px solid #7A5A8C;border-radius:7px;padding:6px 10px;font-size:14px;background:#F6F0FA;text-align:center}
+</style></head><body><div class="wrap">
+<div class="col">
+<h3>(a) 검토 에이전트의 역할 분리 구조</h3>
+<div class="in">설계 조건 입력 (수전용량 · IT 용량 · 이중화 방식 · 냉각 방식 등)</div>
+<div class="ar">↓</div>
+<div class="layer l1"><b>조율 층 · LLM</b><br>질의 해석, 필요한 앱 선택·호출, 근거 인용, 검토의견서 작성<br><span class="sm">수치를 직접 만들지 않음</span></div>
+<div class="ar">⇅</div>
+<div style="display:flex;gap:10px">
+<div class="layer l2" style="flex:1"><b>지식 층 · 온톨로지</b><br>기준값·적용 조건·출처, 검토 항목 간 영향 관계<br><span class="sm">사람이 승인한 지식만 반영</span></div>
+<div class="layer l3" style="flex:1"><b>계산 층 · 검토 앱</b><br>전력 이중화 / 데이터홀 단면 / 발전기실 급·배기<br><span class="sm">정해진 산식으로 계산(결정론적)</span></div>
+</div>
+<div class="gate">지식 승인 관문: 앱의 산식·기준값 → 출처 확인 → 실무자 승인 → 온톨로지 반영 (RQ1)</div>
+<div class="ar">↓</div>
+<div class="in">검토의견서: 산정 결과와 근거(출처·앱 입력 링크), 건축 공간 영향, 확인된 사실과 미확정 사항 구분</div>
+</div>
+<div class="col">
+<h3>(b) 요소를 하나씩 더하는 비교 조건 (RQ2·RQ3)</h3>
+<table>
+<tr><th>조건</th><th>LLM</th><th>문서 검색</th><th>온톨로지</th><th>계산 앱</th><th>비고</th></tr>
+<tr><td><b>0</b></td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="l">설계자 단독 (스케치·유사 사례·자료)</td></tr>
+<tr><td><b>1</b></td><td><span class="y">●</span></td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="l">LLM 단독</td></tr>
+<tr><td><b>2</b></td><td><span class="y">●</span></td><td><span class="y">●</span></td><td class="n">–</td><td class="n">–</td><td class="l">+ 자료 문서 검색(RAG)</td></tr>
+<tr><td><b>3</b></td><td><span class="y">●</span></td><td><span class="y">●</span></td><td><span class="y">●</span></td><td class="n">–</td><td class="l">+ 승인된 기준·관계</td></tr>
+<tr><td><b>4</b></td><td><span class="y">●</span></td><td><span class="y">●</span></td><td><span class="y">●</span></td><td><span class="y">●</span></td><td class="l">+ 앱 호출 (전체 구조)</td></tr>
+</table>
+<div class="layer" style="font-size:14.5px;border-color:#888;background:#FAFAFA">
+<b>차이로 보는 효과</b><br>
+1 → 2 : 문서 검색의 효과 &nbsp;·&nbsp; 2 → 3 : 온톨로지의 효과<br>
+3 → 4 : 계산 앱의 효과 &nbsp;·&nbsp; 0 ↔ 4 : 기존 방식 대비 효과<br>
+<span class="sm">조건 1~4는 같은 LLM 모델·버전·설정으로 수행하고 실행 날짜를 기록</span></div>
+</div>
+</div></body></html>
