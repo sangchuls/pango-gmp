@@ -120,6 +120,21 @@ def datatable(base, rows):
         for c, v in zip(r.cells, vals): set_cell(c, v)
     return el
 
+ONTO = 'https://dc-infra-ontolog.vercel.app/'
+LINK_RPR = copy.deepcopy(P[223]._p.find(qn('w:hyperlink')).find(qn('w:r')).find(qn('w:rPr')))
+def link_run(p_el, url, text, size=None):
+    rid = d.part.relate_to(url, docx.opc.constants.RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
+    h = OxmlElement('w:hyperlink'); h.set(qn('r:id'), rid)
+    r = OxmlElement('w:r'); rpr = copy.deepcopy(LINK_RPR)
+    if size is not None:
+        for e in rpr.findall(qn('w:sz')): rpr.remove(e)
+    r.append(rpr); t = OxmlElement('w:t'); t.text = text; t.set(qn('xml:space'), 'preserve'); r.append(t); h.append(r)
+    p_el.append(h); return p_el
+def tail_run(p_el, text):
+    r = copy.deepcopy(p_el.findall(qn('w:r'))[0])
+    for t in r.findall(qn('w:t')): r.remove(t)
+    t = OxmlElement('w:t'); t.text = text; t.set(qn('xml:space'), 'preserve'); r.append(t); p_el.append(r)
+
 def kim(i, *reps):
     t = K[i]
     for o, n in reps:
@@ -267,8 +282,10 @@ seq += [sub('사례 B: 데이터홀 단면 검토 앱')] + E(134, 135, 136, 137,
 seq += [sub('사례 C: 발전기실 급·배기 계산 앱')] + E(142, 143, 144, 145, 146) + [T[14]._tbl] + E(147, 148)
 seq += [h2('4.5 1단계: 앱 통합과 지식 원본 정리'), kim(39)] + E(180, 181) + [T[18]._tbl] + E(182, 183)
 seq += [h2('4.6 2단계: 온톨로지 구축'), kim(41)] + E(184, 185) + [T[19]._tbl] + E(186, 187)
+onto_p = kim(69, ('임시 시제품을 개발하였다(<그림 4>).', '임시 시제품(테스트 앱, '))
+tail_run(onto_p, ' '); link_run(onto_p, ONTO, 'dc-infra-ontolog.vercel.app'); tail_run(onto_p, ')을 개발하였다(그림 4-7).')
 seq += [h2('4.7 3단계: AI 에이전트 구성'), kim(43), kim(44), kim(45), kim(46), kim(47), kim(48)] + E(191) + \
-       [kim(69, ('(<그림 4>)', '(그림 4-7)')), kim(70, ('본 연구에서 진행한다.', '본 연구에서 진행한다. 이 시제품은 임시 시제품으로, 본 계획서의 평가 대상에는 포함하지 않는다.'))] + E(193, 194, 195)
+       [onto_p, kim(70, ('본 연구에서 진행한다.', '본 연구에서 진행한다. 이 시제품은 임시 시제품으로, 본 계획서의 평가 대상에는 포함하지 않는다.'))] + E(193, 194, 195)
 seq += [h2('4.8 4단계: 비교 평가'), kim(50), kim(51), kim(52)] + E(188) + [NEWVARS] + E(189, 190) + \
        [kim(53, ('로 한다.', '로 하며, 지표별 정의와 측정 방법은 표 4-7과 같다.')), capt('표 4-7. 평가 지표와 측정 방법'), t_metric, srcp('자료: 저자 작성'), blank(),
         para('평가 과제는 데이터센터 초기 검토의 질문을 계산형, 기준 조회형, 판단형, 복합형의 4개 유형으로 구성한다(표 4-8). 질문의 수치는 실제 프로젝트를 바탕으로 가공한 값을 쓴다. 계산형과 판단형의 정답은 앱으로 미리 계산해 두고, 앱 결과 자체의 오류를 줄이기 위해 연구자가 독립적으로 계산한 값과 대조한다. 기준 조회형의 정답은 출처 문서의 해당 쪽과 문장으로 정한다. 조건 B와 C는 유형별 15문항, 총 60문항으로 수행하며, LLM의 답은 실행마다 달라질 수 있으므로 질문마다 3회씩 실행한다. 조건 A는 시간 부담을 고려하여 유형별 3문항씩 12문항으로 수행한다.'),
@@ -301,7 +318,13 @@ for i in range(201, 215):
         if P[i].text.startswith(k):
             seq.append(clone(P[i], NEWREF[k])._p)
             if k + '2' in NEWREF: seq.append(clone(P[i], NEWREF[k + '2'])._p)
-seq += E(*range(215, 225))
+seq += E(*range(215, 224))
+seq.append(clone(P[222], '참고  온톨로지 기반 AI 에이전트 임시 시제품 (테스트 앱, 평가 대상 제외)')._p)
+up = copy.deepcopy(P[223]._p)
+for h in up.findall(qn('w:hyperlink')): up.remove(h)
+seq.append(link_run(up, ONTO, ONTO))
+set_text(P[224], '※ 사례 앱은 시범 적용 단계의 개발 중인 앱이며 2026년 11월 기준 버전이고, 임시 시제품은 2026년 12월 기준이다. 주소를 클릭하면 해당 앱으로 연결된다.')
+seq.append(P[224]._p)
 
 # ---------- 7) 차례 (정적 텍스트, 쪽 번호는 pagemap 결과)
 def norm(s): return re.sub(r'\s+', '', s)
