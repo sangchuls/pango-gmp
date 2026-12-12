@@ -146,8 +146,6 @@ def kim(i, *reps):
 set_text(P[0], '연 구 계 획 서')
 P[1].runs[0].text = '온톨로지 기반 AI 에이전트를 활용한\n'; P[1].runs[1].text = '데이터센터 초기 설계 검토 프레임워크 연구'
 set_text(P[2], '— 실무자가 개발한 Micro-App의 검증·통합과\n종합 검토의견서 도출을 중심으로 —')
-P[3].runs[0].text = 'A Framework for Early-Stage Data Center Design Review Using an Ontology-Based AI Agent:\n'
-P[3].runs[1].text = 'Verifying and Integrating Practitioner-Developed Micro-Apps to Derive Comprehensive Review Reports'
 set_text(P[4], '담당교수  황희준')
 set_text(P[5], '이 연구계획서를 공간형태론 기말 과제(연구 proposal)로 제출합니다.')
 set_text(P[6], '2026년 12월')
@@ -240,6 +238,7 @@ t_sch = datatable(TBt, [['기간', '연구 단계', '주요 내용'],
 # ---------- 6) 본문 재조립
 E = lambda *ps: [P[i]._p for i in ps]
 seq = E(*range(0, 11))  # 표지, 차례 제목 (차례 항목은 뒤에서 생성)
+seq = [e for e in seq if e is not P[3]._p]  # 표지 영문 제목 삭제
 TOC_AT = len(seq)
 seq += E(41, 42, 43, 44)
 # 제1장 연구 주제
