@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:'Noto Sans CJK KR',sans-serif;background:#fff;color:#111}
+.wrap{width:1120px;padding:20px;box-sizing:border-box}
+.g{display:grid;grid-template-columns:300px 150px 300px 110px 200px;grid-template-rows:auto 90px auto 70px auto;align-items:center;justify-items:center}
+.box{border:2px solid #334155;border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.55;background:#fff;box-sizing:border-box;width:100%}
+.box h4{margin:0 0 6px;font-size:15.5px;background:#334155;color:#fff;border-radius:4px;padding:4px 8px;text-align:center}
+.core{border:3px solid #1d4ed8;border-radius:50%/42%;padding:22px 26px;text-align:center;background:#eff6ff}
+.core h4{background:#1d4ed8}
+.kt{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:#1d4ed8;border:1.5px solid #1d4ed8;border-radius:12px;padding:1px 10px;background:#fff}
+.app{display:block;border:1px solid #94a3b8;border-radius:4px;padding:3px 7px;margin:4px 0;font-size:13px;background:#f8fafc}
+.app a{font-size:12px}
+.c{text-align:center}
+.arr{font-size:13px;color:#334155;text-align:center;line-height:1.35}
+.arr b{font-size:24px;display:block;line-height:1}
+.vrow{display:flex;gap:46px;align-items:center;white-space:nowrap}
+.core h4{margin:0 30px 6px}
+a{color:#1d4ed8}
+.note{font-size:12.5px;color:#475569;text-align:center;margin-top:14px}
+.small{font-size:12.5px;color:#334155}
+</style></head><body><div class="wrap"><div class="g">
+<!-- row1 -->
+<div></div><div></div>
+<div class="box c"><h4>설계자</h4>검토 순서 결정 · 종합 판단 · 최종 승인<br><span class="kt">전략적 지식</span></div>
+<div></div><div></div>
+<!-- row2 -->
+<div></div><div></div>
+<div class="vrow"><div class="arr"><b>↓</b>조건 입력<br><span class="small">(수전용량·IT 부하·냉각·이중화)</span></div><div class="arr"><b>↑</b>통합 검토 의견<br><span class="small">(결론·근거·산식·앱 링크)</span></div></div>
+<div></div><div></div>
+<!-- row3 -->
+<div class="box"><h4>Micro-App (분야별 검토 앱)</h4>
+<span class="app">A 전력 이중화 검토 앱<br><a href="https://power-redundancy-calculator.vercel.app/">power-redundancy-calculator.vercel.app</a></span>
+<span class="app">B 데이터홀 단면 검토 앱<br><a href="https://datahall-section-check.vercel.app/">datahall-section-check.vercel.app</a></span>
+<span class="app">C 발전기실 급·배기 검토 앱<br><a href="https://generator-calc.vercel.app/">generator-calc.vercel.app</a></span>
+<span class="app" style="border-style:dashed;color:#64748b">… 추가 앱 (예: 냉동기 설치 공간)</span>
+<div class="c"><span class="kt">절차적 지식</span> <span class="small">(산식·계산 순서)</span></div></div>
+<div class="arr"><b>⇄</b>앱 호출<br>(입력 조건)<br><br>계산 결과<br>(수치·근거)</div>
+<div class="box core"><h4>통합 검토 앱</h4>온톨로지 + AI 에이전트<br><span class="small">산정 의존관계 · 공간 점유·경합<br>출처·가정 · 적용 조건</span><br><a style="font-size:12.5px" href="https://dc-infra-ontolog.vercel.app/">dc-infra-ontolog.vercel.app</a><br><span class="kt">상황적 지식</span> <span class="small">(조건과 연결 관계)</span></div>
+<div class="arr"><b>⇄</b>API 연동<br>(API key)</div>
+<div class="box c"><h4>LLM</h4>질의 해석 · 앱 호출 계획<br>검토의견서 작성<br><span class="small">(수치 계산은 하지 않음)</span></div>
+<!-- row4 -->
+<div></div><div></div>
+<div class="arr"><b>↑</b>지식 제공</div>
+<div></div><div></div>
+<!-- row5 -->
+<div></div><div></div>
+<div class="box c"><h4>Data training (지식 문서)</h4>앱별 지식 문서(Markdown) · 기준값 · 출처<br>협력사 협의 · 제조사 자료 · 설계 기준<br><span class="kt">선언적 지식</span> <span class="small">(입력값·기준)</span></div>
+<div></div><div></div>
+</div>
+<div class="note">수치 계산은 검토 앱이, 관계 조회는 온톨로지가, 종합과 설명은 LLM이 맡고, 최종 판단은 설계자가 한다. 통합 검토 앱(dc-infra-ontolog)은 현재 임시 시제품이며 평가 대상에서 제외한다.</div>
+</div></body></html>
